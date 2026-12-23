@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDownLeft, ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import plantImage from '../assets/food-plant.png';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="Contacto | Inocuar Limpieza y Desinfección Total"
+  description="Ponte en contacto con Inocuar para conversar sobre la limpieza y desinfección de tu planta de alimentos."
+>
+  <section class="contact-page dark-section" aria-labelledby="contact-page-title">
+    <div class="shell">
+      <a href="/" class="return-link"><ArrowDownLeft size={19} aria-hidden="true" /> Volver a inicio</a>
+      <div class="contact-page-grid" id="canales">
+        <div class="contact-page-heading">
+          <h1 class="contact-page-title" id="contact-page-title"><span class="headline-line"><span data-intro-line>Hablemos de</span></span> <span class="headline-line headline-accent"><span data-intro-line>tu operación.</span></span></h1>
+          <p data-intro>Cuéntanos qué necesita tu planta. Te ayudamos a definir el servicio de limpieza y desinfección adecuado.</p>
+          <a href="/#servicios" class="contact-services-link">Explora nuestros servicios <ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+        <div class="contact-page-photo" data-reveal>
+          <Image src={plantImage} alt="Instalaciones de una planta de producción de alimentos" widths={[480, 768, 1200]} sizes="(max-width: 1023px) 92vw, 40vw" format="webp" loading="eager" />
+          <div class="contact-photo-caption">Inocuar<br /><strong>Limpieza y desinfección total.</strong></div>
+        </div>
+        <div class="contact-page-panel">
+          <fieldset class="contact-interest" data-contact-service aria-describedby="contact-service-help">
+            <legend>¿Qué servicio te interesa?</legend>
+            <p id="contact-service-help">Elige un servicio para personalizar tu mensaje de WhatsApp (opcional).</p>
+            <div class="contact-service-options">
+              {services.map((service) => (
+                <label class="contact-service-option">
+                  <input type="radio" name="contact-service" value={service.id} data-service-title={service.title} />
+                  <span>{service.title}</span>
+                </label>
+              ))}
+              <label class="contact-service-option contact-service-general">
+                <input type="radio" name="contact-service" value="" checked />
+                <span>Consulta general</span>
+              </label>
+            </div>
+          </fieldset>
+          <h2 class="contact-channel-heading">Elige cómo contactarnos</h2>
+          <ContactChannels />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const selector = document.querySelector<HTMLFieldSetElement>('[data-contact-service]');
+  const whatsapp = document.querySelector<HTMLAnchorElement>('[data-whatsapp-link]');
+
+  if (selector) {
+    const requested = new URLSearchParams(window.location.search).get('servicio');
+
+    const option = Array.from(selector.querySelectorAll<HTMLInputElement>('input')).find((input) => input.value === requested);
+    if (option) option.checked = true;
+
+    function updateMessage() {
+      if (!whatsapp || !selector || !whatsapp.dataset.whatsappNumber) return;
+      const selected = selector.querySelector<HTMLInputElement>('input:checked');
+      const service = selected?.dataset.serviceTitle;
+      const message = service
+        ? `Hola, Inocuar. Quisiera recibir información sobre el servicio de ${service} para mi operación.`
+        : 'Hola, Inocuar. Quisiera conocer sus servicios de limpieza y desinfección para una planta de alimentos.';
+      whatsapp.href = `https://wa.me/${whatsapp.dataset.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    selector.addEventListener('change', updateMessage);
+    updateMessage();
+  }
+</script>

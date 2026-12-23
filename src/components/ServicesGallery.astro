@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { services } from '../data/services';
+---
+
+<section class="services dark-section service-scene" id="servicios" aria-labelledby="services-title" data-horizontal-scene>
+  <div class="service-sticky" data-horizontal-sticky>
+    <div class="shell service-heading" data-reveal>
+      <h2 id="services-title" class="section-title editorial-title" data-reveal-item>Saneamiento <span>línea por línea.</span></h2>
+      <p class="section-description" data-reveal-item>Ocho líneas especializadas para cuidar los espacios, equipos y superficies de tu operación.</p>
+    </div>
+
+    <div class="service-rail-window" data-horizontal-viewport tabindex="0" aria-label="Catálogo de servicios. Desplaza horizontalmente para explorar las ocho líneas.">
+      <div class="service-rail" data-horizontal-track>
+        {services.map((service, index) => (
+          <article class="catalog-card" data-service-card>
+            <div class="catalog-media">
+              <Image src={service.image} alt={service.alt} widths={[420, 680, 1024]} sizes="(max-width: 767px) 79vw, 32vw" format="webp" />
+              <span class="catalog-index" aria-label={`Servicio ${index + 1} de ${services.length}`}>{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="catalog-content">
+              <div>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </div>
+              <a class="service-arrow" href={`/contacto/?servicio=${service.id}#canales`} aria-label={`Consultar sobre ${service.title}`}><ArrowUpRight size={25} aria-hidden="true" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="shell catalog-controls" aria-label="Controles del catálogo">
+      <div class="catalog-position">
+        <span data-horizontal-count aria-live="polite">01 / 08</span>
+        <progress class="catalog-progress" data-horizontal-progress max="1" value="0" aria-label="Progreso del catálogo"></progress>
+      </div>
+      <div class="catalog-buttons">
+        <button class="catalog-control" type="button" data-horizontal-prev aria-label="Servicio anterior" disabled><ArrowLeft size={23} aria-hidden="true" /></button>
+        <button class="catalog-control" type="button" data-horizontal-next aria-label="Siguiente servicio"><ArrowRight size={23} aria-hidden="true" /></button>
+      </div>
+    </div>
+  </div>
+</section>

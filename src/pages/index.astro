@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, ArrowUpRight, Factory, MapPin } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import ServicesGallery from '../components/ServicesGallery.astro';
+import SectorGrid from '../components/SectorGrid.astro';
+import InterventionProcess from '../components/InterventionProcess.astro';
+import heroImage from '../assets/sanitation-hero.png';
+import plantImage from '../assets/food-plant.png';
+---
+
+<BaseLayout
+  title="Inocuar | Limpieza y desinfección de plantas de alimentos"
+  description="Inocuar Limpieza y Desinfección Total. Ocho líneas de servicio especializado en gestión facility para la industria alimentaria, desde 2019."
+>
+  <section class="hero cinematic-hero dark-section" aria-labelledby="hero-title" data-cinematic-hero>
+    <div class="shell cinematic-stage" data-cinematic-stage>
+      <div class="hero-visual">
+        <span class="hero-orbit" aria-hidden="true"></span>
+        <div class="cinematic-window" data-cinematic-window>
+          <div class="hero-image-frame" data-intro-media>
+            <Image src={heroImage} alt="Operario con equipo de protección limpiando maquinaria de acero inoxidable en una planta de alimentos" widths={[480, 768, 1200, 1536]} sizes="92vw" format="webp" loading="eager" fetchpriority="high" class="hero-image" />
+            <div class="cinematic-scrim" aria-hidden="true"></div>
+            <div class="hero-image-caption" data-intro-caption><span>Gestión facility</span><Factory size={22} strokeWidth={1.5} aria-hidden="true" /></div>
+          </div>
+        </div>
+        <span class="image-tab" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero-content cinematic-copy">
+        <h1 id="hero-title" class="hero-title"><span class="headline-line"><span data-intro-line>Limpieza que</span></span> <span class="headline-line headline-accent"><span data-intro-line>protege.</span></span></h1>
+        <p class="hero-description" data-intro>Expertos en gestión de limpieza y desinfección de <strong>plantas de alimentos.</strong></p>
+        <div class="hero-actions flex flex-wrap items-center gap-3" data-intro>
+          <a href="#contacto" class="button button-orange">Hablemos de tu planta <ArrowUpRight size={21} aria-hidden="true" /></a>
+          <a href="#servicios" class="button button-outline">Conoce nuestros servicios <ArrowDown size={19} aria-hidden="true" /></a>
+        </div>
+        <div class="hero-note" data-intro><span class="status-dot" aria-hidden="true"></span> Evolucionando desde 2019.</div>
+      </div>
+
+      <a href="#servicios" aria-label="Desplazarse a servicios" class="scroll-link cinematic-scroll"><ArrowDown size={23} strokeWidth={1.6} aria-hidden="true" /></a>
+    </div>
+  </section>
+
+  <section class="manifesto dark-section" aria-labelledby="manifesto-title">
+    <div class="shell">
+      <div class="manifesto-head" data-reveal>
+        <h2 id="manifesto-title" class="manifesto-title" data-reveal-item>INOCUIDAD<span>.</span></h2>
+        <p data-reveal-item>Una forma de cuidar lo que alimenta.</p>
+      </div>
+      <div class="manifesto-stats grid grid-cols-1 md:grid-cols-3" data-reveal>
+        <div class="manifesto-stat" data-reveal-item><strong>8</strong><span>Líneas de servicio especializado</span></div>
+        <div class="manifesto-stat" data-reveal-item><strong>6</strong><span>Sectores que atendemos</span></div>
+        <div class="manifesto-stat" data-reveal-item><strong>2019</strong><span>El comienzo de nuestra evolución</span></div>
+      </div>
+    </div>
+  </section>
+
+  <ServicesGallery />
+  <SectorGrid />
+  <InterventionProcess />
+
+  <section class="about dark-section about-editorial" id="nosotros" aria-labelledby="about-title">
+    <div class="shell">
+      <div class="about-editorial-grid grid grid-cols-1 lg:grid-cols-12 gap-9">
+        <div class="about-editorial-visual lg:col-span-6" data-reveal>
+          <div class="about-editorial-image" data-reveal-media>
+            <Image src={plantImage} alt="Planta de producción con instalaciones de acero inoxidable" widths={[480, 768, 1200]} sizes="(max-width: 1023px) 92vw, 50vw" format="webp" />
+          </div>
+          <div class="about-year"><span>Desde</span><strong>2019<span>.</span></strong></div>
+        </div>
+        <div class="about-copy lg:col-span-6" data-reveal>
+          <h2 id="about-title" class="section-title" data-reveal-item>Evolucionamos con <span>tu industria.</span></h2>
+          <p data-reveal-item>Somos Inocuar Limpieza y Desinfección Total. Nuestra especialización en la industria alimentaria parte de una idea sencilla: una operación limpia contribuye a la confianza de quienes la hacen posible.</p>
+          <div class="about-coverage" data-reveal-item><MapPin size={23} strokeWidth={1.7} aria-hidden="true" /><span>Medellín y Bogotá</span></div>
+        </div>
+      </div>
+      <div class="about-values grid grid-cols-1 gap-4 md:grid-cols-3" data-reveal>
+        <article data-reveal-item><h3>Propósito</h3><p>Generar confianza y tranquilidad mediante ambientes limpios, seguros y sostenibles.</p></article>
+        <article data-reveal-item><h3>Misión</h3><p>Proteger la salud a través de servicios de limpieza y desinfección orientados a la calidad.</p></article>
+        <article data-reveal-item><h3>Visión</h3><p>Consolidar a Inocuar como referente de limpieza y desinfección en la industria alimentaria de Latinoamérica.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-contact orange-section contact-finale" id="contacto" aria-labelledby="contact-title">
+    <div class="shell contact-finale-inner">
+      <div class="contact-intro" data-reveal>
+          <h2 id="contact-title" class="contact-finale-title" data-reveal-item>Hablemos de <span>tu operación.</span></h2>
+          <p data-reveal-item>Cuéntanos qué necesita tu planta. Podemos comenzar a definir el servicio adecuado para tu operación.</p>
+          <a href="/contacto/" class="button button-dark" data-reveal-item>Solicitar información <ArrowUpRight size={21} aria-hidden="true" /></a>
+      </div>
+      <ContactChannels variant="hero" />
+    </div>
+  </section>
+</BaseLayout>

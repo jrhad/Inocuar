@@ -1,0 +1,20 @@
+{
+  "name": "inocuar-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.8",
+    "@fontsource-variable/outfit": "^5.2.8",
+    "@lucide/astro": "^1.96.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "animejs": "^5.1.0",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.1.18"
+  }
+}

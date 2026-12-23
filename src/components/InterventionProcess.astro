@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { ClipboardList, FileText, ScanSearch, ShieldCheck, CheckCircle2 } from '@lucide/astro';
+import detail from '../assets/sanitation-detail.png';
+
+const steps = [
+  { title: 'Diagnóstico en sitio', detail: 'Conocemos la instalación, identificamos áreas y definimos el alcance de la intervención.', icon: ScanSearch },
+  { title: 'Plan de intervención', detail: 'Organizamos actividades, recursos y momentos de ejecución según la operación.', icon: ClipboardList },
+  { title: 'Ejecución técnica', detail: 'Desarrollamos las actividades de limpieza y desinfección acordadas.', icon: ShieldCheck },
+  { title: 'Reporte digital', detail: 'Documentamos la intervención, sus observaciones y el registro fotográfico correspondiente.', icon: FileText },
+];
+---
+
+<section class="process-section dark-section" id="proceso" aria-labelledby="process-title">
+  <div class="shell">
+    <div class="process-heading grid grid-cols-1 gap-6 lg:grid-cols-12" data-reveal>
+      <h2 id="process-title" class="section-title lg:col-span-8" data-reveal-item>De la evaluación <span>a la evidencia.</span></h2>
+      <p class="section-description lg:col-span-4" data-reveal-item>Un método de cuatro pasos para organizar, ejecutar y documentar cada servicio.</p>
+    </div>
+
+    <div class="process-grid grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="process-photo lg:col-span-5" data-reveal>
+        <div class="process-photo-inner" data-reveal-media>
+          <Image src={detail} alt="Operario desinfectando cuidadosamente una superficie de acero inoxidable" widths={[480, 768, 1200]} sizes="(max-width: 1023px) 92vw, 42vw" format="webp" />
+        </div>
+        <span class="process-photo-label">El detalle también cuenta.</span>
+      </div>
+      <ol class="process-steps lg:col-span-7" data-reveal>
+        {steps.map((step, index) => (
+          <li class="process-step" data-reveal-item>
+            <span class="process-step-number">{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{step.title}</h3><p>{step.detail}</p></div>
+            <step.icon size={26} strokeWidth={1.65} aria-hidden="true" />
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="report-feature" data-reveal>
+      <div class="report-copy" data-reveal-item>
+        <h3>La higiene deja evidencia.</h3>
+        <p>El reporte digital permite consultar el alcance y las observaciones de la intervención junto con su registro visual.</p>
+      </div>
+      <div class="report-preview" data-reveal-item aria-label="Ejemplo ilustrativo de la estructura de un reporte">
+        <div class="report-preview-heading">
+          <div><span>Ejemplo de estructura</span><strong>Reporte de intervención</strong></div>
+          <span class="report-mark"><FileText size={26} strokeWidth={1.6} aria-hidden="true" /></span>
+        </div>
+        <ul>
+          {['Alcance del servicio', 'Registro fotográfico', 'Observaciones de intervención', 'Cierre y seguimiento'].map((item) => <li><CheckCircle2 size={20} strokeWidth={1.7} aria-hidden="true" /> {item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

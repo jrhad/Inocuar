@@ -1,0 +1,36 @@
+---
+import { ArrowUpRight, Camera } from '@lucide/astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-main grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div class="footer-brand lg:col-span-5">
+        <a class="brand-link" href="/" aria-label="Inocuar — Inicio">
+          <img src="/images/inocuar-logo.png" alt="Inocuar" width="217" height="124" />
+        </a>
+        <p>Expertos en gestión de limpieza y desinfección de plantas de alimentos.</p>
+      </div>
+      <nav class="footer-nav lg:col-span-3" aria-label="Navegación del pie de página">
+        <a href="/">Inicio</a>
+        <a href="/#servicios">Servicios</a>
+        <a href="/#sectores">Sectores</a>
+        <a href="/#proceso">Proceso</a>
+        <a href="/#nosotros">Nosotros</a>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+      <div class="footer-social lg:col-span-4">
+        <a href="https://www.instagram.com/inocuarldtotal/" target="_blank" rel="noopener noreferrer" class="social-link">
+          <Camera size={21} aria-hidden="true" />
+          @inocuarldtotal
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom flex flex-wrap items-center justify-between gap-4">
+      <p>© {year} Inocuar Limpieza y Desinfección Total.</p>
+      <a href="#contenido" class="back-top">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>

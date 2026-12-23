@@ -1,0 +1,224 @@
+{
+  "astro.config.mjs": {
+    "mtime": 1798053858.3802693,
+    "seen": 1798053900.2863066,
+    "ast_hash": "6f399c010af0c3b1da24cdeaf8ffd51b",
+    "semantic_hash": ""
+  },
+  "kode-diy-analysis/evidence.json": {
+    "mtime": 1798045791.8196647,
+    "seen": 1798053900.2863169,
+    "ast_hash": "23fcec67e9fee6d2b4a0a6f6dfd9899f",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1798054723.9986668,
+    "seen": 1798055140.6038475,
+    "ast_hash": "3ec3d98ac49895f4901a54a093248d6b",
+    "semantic_hash": ""
+  },
+  "src/components/ContactChannels.astro": {
+    "mtime": 1798060293.8952696,
+    "seen": 1798060316.1910505,
+    "ast_hash": "b292a6c95584f8dffa3df959fc7fa50a",
+    "semantic_hash": ""
+  },
+  "src/components/Footer.astro": {
+    "mtime": 1798056697.7034187,
+    "seen": 1798057415.7404864,
+    "ast_hash": "ff3676493c7732302cd437cd5e65c2a3",
+    "semantic_hash": ""
+  },
+  "src/components/Header.astro": {
+    "mtime": 1798058878.5497985,
+    "seen": 1798058891.3171282,
+    "ast_hash": "9122fb8c329df4184365bdd05d6e2fa8",
+    "semantic_hash": ""
+  },
+  "src/layouts/BaseLayout.astro": {
+    "mtime": 1798056697.3788614,
+    "seen": 1798057415.7404952,
+    "ast_hash": "3830ed703a36ceef03ac98fc38300252",
+    "semantic_hash": ""
+  },
+  "src/pages/contacto.astro": {
+    "mtime": 1798059365.3374896,
+    "seen": 1798059456.3123236,
+    "ast_hash": "7c74ed6ecbd66765f043960444bd3d8c",
+    "semantic_hash": ""
+  },
+  "src/pages/index.astro": {
+    "mtime": 1798059365.6589174,
+    "seen": 1798059456.3123274,
+    "ast_hash": "6b917973e716640d718364da97f5b3cb",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798060294.4937363,
+    "seen": 1798060316.191119,
+    "ast_hash": "2306dc7da844fc3cb5381dd00d4d863f",
+    "semantic_hash": ""
+  },
+  "kode-diy-analysis/informe.md": {
+    "mtime": 1798045912.0672126,
+    "seen": 1798053900.2863379,
+    "ast_hash": "a7a8b678eb74bb2bc55b73732f6883c8",
+    "semantic_hash": ""
+  },
+  "kode-diy-analysis/hero-desktop.png": {
+    "mtime": 1798045684.5241978,
+    "seen": 1798053900.2863395,
+    "ast_hash": "173009313f85d85c3b1cca9d56e6a22a",
+    "semantic_hash": ""
+  },
+  "kode-diy-analysis/hero-mobile.png": {
+    "mtime": 1798045702.7825117,
+    "seen": 1798053900.2863417,
+    "ast_hash": "90af67a90258b786c3620c39839e8044",
+    "semantic_hash": ""
+  },
+  "kode-diy-analysis/vista-3.png": {
+    "mtime": 1798045688.7966206,
+    "seen": 1798053900.286343,
+    "ast_hash": "276f68610b32c1d68bf315ade72b51af",
+    "semantic_hash": ""
+  },
+  "kode-diy-analysis/vista-6.png": {
+    "mtime": 1798045693.1393723,
+    "seen": 1798053900.286345,
+    "ast_hash": "ffdf6293dc7b25e52c80faa4bab96f37",
+    "semantic_hash": ""
+  },
+  "public/images/inocuar-logo.png": {
+    "mtime": 1798052929.18405,
+    "seen": 1798053900.2863464,
+    "ast_hash": "cdae9ea9e5673d1acb68b3fcc5ebc817",
+    "semantic_hash": ""
+  },
+  "src/assets/food-plant.png": {
+    "mtime": 1798053357.8502412,
+    "seen": 1798053900.2863483,
+    "ast_hash": "b582fa93bf8c868521243033797b6b0e",
+    "semantic_hash": ""
+  },
+  "src/assets/industrial-cleaning.png": {
+    "mtime": 1798053654.182767,
+    "seen": 1798053900.2863498,
+    "ast_hash": "b005a637a336a6b1a0e5148616d5bdf3",
+    "semantic_hash": ""
+  },
+  "src/assets/sanitation-detail.png": {
+    "mtime": 1798053278.000433,
+    "seen": 1798053900.2863514,
+    "ast_hash": "76e1082bcd4ded8413b31d3610f1d229",
+    "semantic_hash": ""
+  },
+  "src/assets/sanitation-hero.png": {
+    "mtime": 1798054690.8534994,
+    "seen": 1798055140.6038988,
+    "ast_hash": "ed696cffb9f0211904ca5e12ff7ea694",
+    "semantic_hash": ""
+  },
+  "src/scripts/motion.ts": {
+    "mtime": 1798055124.0001688,
+    "seen": 1798055140.60387,
+    "ast_hash": "ff43f9fb68e51e46be283c093c0d7504",
+    "semantic_hash": ""
+  },
+  "src/components/InterventionProcess.astro": {
+    "mtime": 1798056697.2059474,
+    "seen": 1798057415.740489,
+    "ast_hash": "d01ca0bacef1d5b1f4cabd0096ce0bb0",
+    "semantic_hash": ""
+  },
+  "src/components/SectorGrid.astro": {
+    "mtime": 1798056564.0877154,
+    "seen": 1798057415.7404916,
+    "ast_hash": "fa88d8a76c553e02f788c1af8e766399",
+    "semantic_hash": ""
+  },
+  "src/components/ServicesGallery.astro": {
+    "mtime": 1798056696.9950888,
+    "seen": 1798057415.7404926,
+    "ast_hash": "ced4c4cece96d28f7e37381da908dd46",
+    "semantic_hash": ""
+  },
+  "src/data/services.ts": {
+    "mtime": 1798056563.550133,
+    "seen": 1798057415.7404938,
+    "ast_hash": "de60818a46c31fc4be5a0c5dc8f86cd5",
+    "semantic_hash": ""
+  },
+  "src/scripts/scenes.ts": {
+    "mtime": 1798058178.1590104,
+    "seen": 1798058891.3171425,
+    "ast_hash": "80b3ee6bf0bc2e96cae3d81d9135457d",
+    "semantic_hash": ""
+  },
+  "src/assets/beverage-line.png": {
+    "mtime": 1798056562.6643736,
+    "seen": 1798057415.7405105,
+    "ast_hash": "2462944ec49cb2915ba22233c886caed",
+    "semantic_hash": ""
+  },
+  "src/assets/cold-room.png": {
+    "mtime": 1798056363.3720405,
+    "seen": 1798057415.7405114,
+    "ast_hash": "03a7160e8d9053f0666311070e9434e8",
+    "semantic_hash": ""
+  },
+  "src/assets/extraction-system.png": {
+    "mtime": 1798056523.8785408,
+    "seen": 1798057415.7405126,
+    "ast_hash": "64802f30eb27df57bb603a4fe4f7b5b2",
+    "semantic_hash": ""
+  },
+  "src/assets/floor-drain.png": {
+    "mtime": 1798056343.3100011,
+    "seen": 1798057415.7405138,
+    "ast_hash": "620e9de53b1e6b7e6c9bf965a2e65684",
+    "semantic_hash": ""
+  },
+  "src/assets/hospitality-kitchen.png": {
+    "mtime": 1798056584.880529,
+    "seen": 1798057415.740516,
+    "ast_hash": "576256ceda903a06815e9d59b8438550",
+    "semantic_hash": ""
+  },
+  "src/assets/industrial-kitchen.png": {
+    "mtime": 1798056342.222843,
+    "seen": 1798057415.740518,
+    "ast_hash": "aeeb92ba72dafb0ac239352bb81e26b5",
+    "semantic_hash": ""
+  },
+  "src/assets/meat-processing.png": {
+    "mtime": 1798056499.515504,
+    "seen": 1798057415.7405193,
+    "ast_hash": "b84a736ce358f9d71ae1d9d619f8c1fc",
+    "semantic_hash": ""
+  },
+  "src/assets/quality-control.png": {
+    "mtime": 1798056377.5934045,
+    "seen": 1798057415.7405205,
+    "ast_hash": "a43714bf5b4c161bc2889c624fa10ef4",
+    "semantic_hash": ""
+  },
+  "src/assets/refrigerated-transport.png": {
+    "mtime": 1798056385.2787354,
+    "seen": 1798057415.7405214,
+    "ast_hash": "b01d84e2756905eb78a9bb38adc2c8dc",
+    "semantic_hash": ""
+  },
+  "src/assets/water-tanks.png": {
+    "mtime": 1798056400.1175935,
+    "seen": 1798057415.740525,
+    "ast_hash": "3eb5cb135d9ea70c755133742b07bfc0",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1798054724.0639186,
+    "seen": 1798055140.6039011,
+    "ast_hash": "df8c57a5276bf56c59fc20fd5fdef2b0",
+    "semantic_hash": ""
+  }
+}

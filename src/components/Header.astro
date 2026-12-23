@@ -1,0 +1,230 @@
+---
+import { ArrowUpRight, Menu, X } from '@lucide/astro';
+
+const onHome = Astro.url.pathname === '/';
+const links = [
+  { label: 'Inicio', href: '/', section: 'inicio' },
+  { label: 'Servicios', href: '/#servicios', section: 'servicios' },
+  { label: 'Sectores', href: '/#sectores', section: 'sectores' },
+  { label: 'Proceso', href: '/#proceso', section: 'proceso' },
+  { label: 'Nosotros', href: '/#nosotros', section: 'nosotros' },
+  { label: 'Contacto', href: '/contacto/', section: 'contacto' },
+];
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="/" class="brand-link" aria-label="Inocuar — Inicio">
+      <img src="/images/inocuar-logo.png" alt="Inocuar, limpieza y desinfección total" width="217" height="124" />
+    </a>
+
+    <nav class="desktop-nav hidden lg:flex" aria-label="Navegación principal">
+      {links.map((link) => (
+        <a href={link.href} data-nav-section={link.section} aria-current={link.href === Astro.url.pathname ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+      <span class="nav-marker" aria-hidden="true"><span class="nav-drop"></span></span>
+    </nav>
+
+    <a class="button button-orange header-cta hidden lg:inline-flex" href={onHome ? '#contacto' : '/contacto/#canales'}>
+      Hablemos <ArrowUpRight size={18} aria-hidden="true" />
+    </a>
+
+    <button type="button" class="menu-toggle lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <Menu class="menu-open" size={25} aria-hidden="true" />
+      <X class="menu-close" size={25} aria-hidden="true" />
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-nav lg:hidden" aria-label="Navegación móvil" hidden inert>
+    <div class="shell mobile-nav-inner">
+      {links.map((link) => (
+        <a href={link.href} data-nav-section={link.section} aria-current={link.href === Astro.url.pathname ? 'page' : undefined}>
+          <span class="mobile-nav-drop" aria-hidden="true"></span>
+          <span>{link.label}</span>
+          <ArrowUpRight size={21} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const headerInner = document.querySelector<HTMLElement>('.header-inner');
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const mobileMenu = document.querySelector<HTMLElement>('#mobile-menu');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (header && headerInner) {
+    const sections = ['servicios', 'sectores', 'proceso', 'nosotros', 'contacto']
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const navLinks = header.querySelectorAll<HTMLAnchorElement>('[data-nav-section]');
+    const desktopNav = header.querySelector<HTMLElement>('.desktop-nav');
+    const navMarker = desktopNav?.querySelector<HTMLElement>('.nav-marker');
+    const navDrop = navMarker?.querySelector<HTMLElement>('.nav-drop');
+    let currentSection = '';
+    let scheduled = false;
+    let dropAnimation: Animation | undefined;
+
+    function positionMarker(animate = false) {
+      if (!desktopNav || !navMarker || !navDrop) return;
+
+      const active = desktopNav.querySelector<HTMLElement>('[aria-current]');
+      if (!active || !desktopNav.offsetWidth) {
+        desktopNav.classList.remove('has-marker');
+        return;
+      }
+
+      const offset = active.offsetLeft + active.offsetWidth / 2 - navMarker.offsetWidth / 2;
+      const initial = !desktopNav.classList.contains('has-marker');
+
+      if (initial || !animate) navMarker.style.transition = 'none';
+      navMarker.style.transform = `translate3d(${offset}px, 0, 0)`;
+      desktopNav.classList.add('has-marker');
+
+      if (initial || !animate) {
+        requestAnimationFrame(() => navMarker.style.removeProperty('transition'));
+      } else if (!reducedMotion.matches && navDrop.animate) {
+        dropAnimation?.cancel();
+        dropAnimation = navDrop.animate([
+          { transform: 'rotate(45deg) scale(.78, 1.15)' },
+          { transform: 'rotate(45deg) scale(1.1, .92)', offset: .65 },
+          { transform: 'rotate(45deg) scale(1)' },
+        ], { duration: 340, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      }
+    }
+
+    function updateHeader() {
+      scheduled = false;
+      if (!header || !headerInner) return;
+      header.classList.toggle('is-scrolled', window.scrollY > 20);
+
+      if (!sections.length) return;
+      const marker = headerInner.getBoundingClientRect().bottom + 36;
+      let activeSection = 'inicio';
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= marker) activeSection = section.id;
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        activeSection = sections[sections.length - 1].id;
+      }
+
+      if (activeSection === currentSection) return;
+      currentSection = activeSection;
+
+      for (const link of navLinks) {
+        if (link.dataset.navSection === activeSection) {
+          link.setAttribute('aria-current', activeSection === 'inicio' ? 'page' : 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+
+      positionMarker(true);
+    }
+
+    function scheduleUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(updateHeader);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+      scheduleUpdate();
+      positionMarker();
+    });
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        dropAnimation?.cancel();
+        positionMarker();
+      }
+    });
+    document.fonts.ready.then(() => positionMarker());
+    updateHeader();
+    positionMarker();
+  }
+
+  if (toggle && mobileMenu) {
+    let menuAnimation: Animation | undefined;
+
+    const closeMenu = (immediately = false) => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      mobileMenu.inert = true;
+
+      if (mobileMenu.hidden) return;
+      const style = getComputedStyle(mobileMenu);
+      const start = { opacity: style.opacity, transform: style.transform };
+      menuAnimation?.cancel();
+
+      if (immediately || reducedMotion.matches || !mobileMenu.animate) {
+        mobileMenu.hidden = true;
+        return;
+      }
+
+      const animation = mobileMenu.animate([start, { opacity: 0, transform: 'translateY(-8px)' }], {
+        duration: 180,
+        easing: 'cubic-bezier(.22, 1, .36, 1)',
+        fill: 'forwards',
+      });
+      menuAnimation = animation;
+      animation.onfinish = () => {
+        if (menuAnimation !== animation) return;
+        mobileMenu.hidden = true;
+        animation.cancel();
+      };
+    };
+
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        return;
+      }
+
+      const start = mobileMenu.hidden
+        ? { opacity: 0, transform: 'translateY(-8px)' }
+        : { opacity: getComputedStyle(mobileMenu).opacity, transform: getComputedStyle(mobileMenu).transform };
+      menuAnimation?.cancel();
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Cerrar menú');
+      mobileMenu.hidden = false;
+      mobileMenu.inert = false;
+
+      if (!reducedMotion.matches && mobileMenu.animate) {
+        const animation = mobileMenu.animate([start, { opacity: 1, transform: 'translateY(0)' }], {
+          duration: 230,
+          easing: 'cubic-bezier(.22, 1, .36, 1)',
+          fill: 'both',
+        });
+        menuAnimation = animation;
+        animation.onfinish = () => animation.cancel();
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu(true)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileMenu.hidden) {
+        closeMenu(true);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !header?.contains(event.target) && !mobileMenu.hidden) closeMenu();
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) closeMenu(true);
+    });
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        menuAnimation?.cancel();
+        if (toggle.getAttribute('aria-expanded') === 'false') mobileMenu.hidden = true;
+      }
+    });
+  }
+</script>
