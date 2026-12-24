@@ -1,7 +1,7 @@
 # Graph Report - Limp  (2026-12-24)
 
 ## Corpus Check
-- 19 files · ~64,248 words
+- 19 files · ~64,244 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .css 2, .example 1, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7e75252d`
+- Built from commit: `75c05711`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

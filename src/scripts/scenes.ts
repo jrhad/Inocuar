@@ -1,4 +1,4 @@
-const pinnedPreference = window.matchMedia('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+const pinnedPreference = window.matchMedia('(min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const hero = document.querySelector<HTMLElement>('[data-cinematic-hero]');

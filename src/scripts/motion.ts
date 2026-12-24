@@ -1,9 +1,10 @@
 import { stagger, waapi } from 'animejs';
 import type { WAAPIAnimation, WAAPIAnimationParams } from 'animejs';
 
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Keep mobile text in its normal paint layer, outside the clipped entrance animations.
+const entranceMotion = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
-if (!motionPreference.matches && 'animate' in Element.prototype) {
+if (entranceMotion.matches && 'animate' in Element.prototype) {
   const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim();
   const playing = new Set<WAAPIAnimation>();
 
@@ -67,11 +68,9 @@ if (!motionPreference.matches && 'animate' in Element.prototype) {
     if (!items) return;
 
     pending.delete(group);
-    for (const item of items) item.style.removeProperty('opacity');
-
     play(items, {
-      transform: ['translateY(30px)', 'translateY(0)'],
-      opacity: [0, 1],
+      transform: ['translateY(20px)', 'translateY(0)'],
+      opacity: [0.55, 1],
       duration: 830,
       delay: stagger(90, { start: offset }),
     });
@@ -106,23 +105,14 @@ if (!motionPreference.matches && 'animate' in Element.prototype) {
       const items = children.length ? children : [group];
       pending.set(group, items);
 
-      if (bounds.top >= window.innerHeight) {
-        for (const item of items) item.style.opacity = '0';
-      }
-
       observer.observe(group);
       group.addEventListener('focusin', () => reveal(group), { once: true });
     }
 
-    motionPreference.addEventListener('change', (event) => {
-      if (!event.matches) return;
-
+    entranceMotion.addEventListener('change', (event) => {
+      if (event.matches) return;
       observer.disconnect();
-      for (const items of pending.values()) {
-        for (const item of items) item.style.removeProperty('opacity');
-      }
       pending.clear();
-
       for (const animation of playing) animation.complete();
       playing.clear();
     });
