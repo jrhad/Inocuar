@@ -18,33 +18,33 @@
     "semantic_hash": ""
   },
   "src/components/ContactChannels.astro": {
-    "mtime": 1798060293.8952696,
-    "seen": 1798060316.1910505,
-    "ast_hash": "b292a6c95584f8dffa3df959fc7fa50a",
+    "mtime": 1798134743.1496906,
+    "seen": 1798135257.9710305,
+    "ast_hash": "8b808d560789cca251e5b7f00125a128",
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
-    "mtime": 1798133086.0722284,
-    "seen": 1798133104.0344913,
-    "ast_hash": "c95ed06a2c117856e90f51f9b1749323",
+    "mtime": 1798134743.1590118,
+    "seen": 1798135257.9710379,
+    "ast_hash": "9b97821466bb8c80bfb55b4ba176f9cb",
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
-    "mtime": 1798133085.885581,
-    "seen": 1798133104.0344937,
-    "ast_hash": "5491c69077a10d6a3341b715d606b90a",
+    "mtime": 1798133931.0084856,
+    "seen": 1798133962.4841657,
+    "ast_hash": "0a9290dd1cbfc048837b57c9722cf509",
     "semantic_hash": ""
   },
   "src/layouts/BaseLayout.astro": {
-    "mtime": 1798056697.3788614,
-    "seen": 1798057415.7404952,
-    "ast_hash": "3830ed703a36ceef03ac98fc38300252",
+    "mtime": 1798134606.211561,
+    "seen": 1798135257.9710603,
+    "ast_hash": "cc1c158779ac1eece6f1a27d261fec0e",
     "semantic_hash": ""
   },
   "src/pages/contacto.astro": {
-    "mtime": 1798133410.3918314,
-    "seen": 1798133426.491727,
-    "ast_hash": "806f6ab89dd41807c79df46b2f917106",
+    "mtime": 1798135471.0471435,
+    "seen": 1798135484.3338401,
+    "ast_hash": "4516c3097640ea72affa4f497f53b3a0",
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
@@ -219,6 +219,18 @@
     "mtime": 1798132963.9286458,
     "seen": 1798133104.0345285,
     "ast_hash": "a7d049b581bc03af9669552b78f0ee62",
+    "semantic_hash": ""
+  },
+  "src/components/FloatingWhatsApp.astro": {
+    "mtime": 1798134606.211561,
+    "seen": 1798135257.9710343,
+    "ast_hash": "edf4b52c6049c6d23735bd79c521446e",
+    "semantic_hash": ""
+  },
+  "src/components/SocialIcon.astro": {
+    "mtime": 1798134743.1721387,
+    "seen": 1798135257.9710538,
+    "ast_hash": "496971961d4baefbeb921ee42d44adfc",
     "semantic_hash": ""
   },
   "package-lock.json": {

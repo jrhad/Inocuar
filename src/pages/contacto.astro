@@ -3,9 +3,7 @@ import { Image } from 'astro:assets';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Broom,
-  Check,
   ChefHat,
   ClipboardCheck,
   Cylinder,
@@ -72,9 +70,6 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
             Cuéntanos qué necesita tu planta. Te ayudamos a definir el servicio de limpieza y
             desinfección adecuado.
           </p>
-          <a href="/#servicios" class="contact-services-link">
-            Explora nuestros servicios <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
         </div>
         <section
           class="contact-page-photo"
@@ -82,13 +77,14 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
           aria-label="Fotos de los servicios"
           aria-roledescription="carrusel"
         >
-          <div class="contact-gallery-stage" id="contact-gallery-stage" data-gallery-stage>
+          <div class="contact-gallery-stage">
             {services.map((service, index) => (
               <div
                 class="contact-gallery-slide"
                 data-gallery-service={service.id}
                 data-gallery-title={service.title}
-                hidden={index !== 0}
+                data-active={index === 0 ? '' : undefined}
+                aria-hidden={index !== 0 ? 'true' : undefined}
               >
                 <Image
                   src={service.image}
@@ -103,28 +99,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
             ))}
           </div>
           <div class="contact-photo-caption">
-            <div class="contact-gallery-caption" aria-live="polite" aria-atomic="true">
-              <span data-gallery-count>1 / {services.length}</span>
-              <strong data-gallery-title-label>{services[0].title}</strong>
-            </div>
-            <div class="contact-gallery-controls" data-gallery-controls hidden>
-              <button
-                type="button"
-                data-gallery-prev
-                aria-label="Foto anterior"
-                aria-controls="contact-gallery-stage"
-              >
-                <ArrowLeft size={19} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                data-gallery-next
-                aria-label="Foto siguiente"
-                aria-controls="contact-gallery-stage"
-              >
-                <ArrowRight size={19} aria-hidden="true" />
-              </button>
-            </div>
+            <strong data-gallery-title-label>{services[0].title}</strong>
           </div>
         </section>
         <div class="contact-page-panel">
@@ -185,9 +160,6 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                         <span class="contact-service-visual" aria-hidden="true">
                           <span class="contact-service-glyph">
                             <Icon size={22} strokeWidth={1.75} />
-                          </span>
-                          <span class="contact-service-check">
-                            <Check size={12} strokeWidth={3} />
                           </span>
                           <span class="contact-service-drop">
                             <Droplet size={13} fill="currentColor" />
@@ -345,75 +317,62 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const gallery = document.querySelector<HTMLElement>('[data-contact-gallery]');
   const slides = Array.from(gallery?.querySelectorAll<HTMLElement>('[data-gallery-service]') ?? []);
-  const galleryCount = gallery?.querySelector<HTMLElement>('[data-gallery-count]');
   const galleryTitle = gallery?.querySelector<HTMLElement>('[data-gallery-title-label]');
+  const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let photoIndex = 0;
-  let photoTransition: Animation | undefined;
+  let photoRequest = 0;
+  let rotationTimer: number | undefined;
+  let galleryVisible = !('IntersectionObserver' in window);
 
-  const showPhoto = (target: number, direction = Math.sign(target - photoIndex)) => {
-    if (!slides.length || target === photoIndex) return;
-    const nextIndex = (target + slides.length) % slides.length;
-    const activePhoto = slides[nextIndex];
-    photoTransition?.cancel();
-    slides[photoIndex].hidden = true;
-    activePhoto.hidden = false;
-    photoIndex = nextIndex;
-    if (galleryCount) galleryCount.textContent = `${photoIndex + 1} / ${slides.length}`;
-    if (galleryTitle) galleryTitle.textContent = activePhoto.dataset.galleryTitle ?? '';
-    if (!motionPreference.matches) {
-      photoTransition = activePhoto.animate(
-        [
-          { opacity: 0.45, transform: `translateX(${direction * 14}px)` },
-          { opacity: 1, transform: 'translateX(0)' },
-        ],
-        { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' },
-      );
+  function scheduleRotation() {
+    window.clearTimeout(rotationTimer);
+    const hovered = hoverPointer.matches && gallery?.matches(':hover');
+    if (slides.length < 2 || !galleryVisible || document.hidden || motionPreference.matches || hovered) {
+      return;
     }
-  };
+
+    rotationTimer = window.setTimeout(() => {
+      void showPhoto((photoIndex + 1) % slides.length);
+    }, 5500);
+  }
+
+  async function showPhoto(target: number) {
+    const nextPhoto = slides[target];
+    if (!nextPhoto) return;
+
+    const request = ++photoRequest;
+    window.clearTimeout(rotationTimer);
+    if (target !== photoIndex) {
+      const image = nextPhoto.querySelector('img');
+      if (image) {
+        image.loading = 'eager';
+        await image.decode().catch(() => undefined);
+      }
+      if (request !== photoRequest) return;
+
+      slides[photoIndex].removeAttribute('data-active');
+      slides[photoIndex].setAttribute('aria-hidden', 'true');
+      nextPhoto.setAttribute('data-active', '');
+      nextPhoto.removeAttribute('aria-hidden');
+      photoIndex = target;
+      if (galleryTitle) galleryTitle.textContent = nextPhoto.dataset.galleryTitle ?? '';
+    }
+    scheduleRotation();
+  }
 
   if (gallery && slides.length > 1) {
-    const controls = gallery.querySelector<HTMLElement>('[data-gallery-controls]');
-    const stage = gallery.querySelector<HTMLElement>('[data-gallery-stage]');
-    gallery
-      .querySelector('[data-gallery-prev]')
-      ?.addEventListener('click', () => showPhoto(photoIndex - 1));
-    gallery
-      .querySelector('[data-gallery-next]')
-      ?.addEventListener('click', () => showPhoto(photoIndex + 1));
-    if (controls) controls.hidden = false;
-
-    let touchStart: Touch | undefined;
-    stage?.addEventListener(
-      'touchstart',
-      (event) => {
-        touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
-      },
-      { passive: true },
-    );
-    stage?.addEventListener(
-      'touchcancel',
-      () => {
-        touchStart = undefined;
-      },
-      { passive: true },
-    );
-    stage?.addEventListener(
-      'touchend',
-      (event) => {
-        const start = touchStart;
-        touchStart = undefined;
-        const end = event.changedTouches[0];
-        if (!start || end?.identifier !== start.identifier) return;
-        const horizontal = end.clientX - start.clientX;
-        const vertical = end.clientY - start.clientY;
-        if (Math.abs(horizontal) > Math.max(45, Math.abs(vertical) * 1.5))
-          showPhoto(photoIndex - Math.sign(horizontal));
-      },
-      { passive: true },
-    );
-    motionPreference.addEventListener('change', (event) => {
-      if (event.matches) photoTransition?.cancel();
-    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        galleryVisible = entry.isIntersecting;
+        scheduleRotation();
+      }, { threshold: 0.15 });
+      observer.observe(gallery);
+    }
+    gallery.addEventListener('pointerenter', scheduleRotation);
+    gallery.addEventListener('pointerleave', scheduleRotation);
+    document.addEventListener('visibilitychange', scheduleRotation);
+    motionPreference.addEventListener('change', scheduleRotation);
+    scheduleRotation();
   }
 
   const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
@@ -458,7 +417,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
     const initialPhoto = slides.findIndex(
       (slide) => slide.dataset.galleryService === initialService,
     );
-    if (initialPhoto >= 0) showPhoto(initialPhoto);
+    if (initialPhoto >= 0) void showPhoto(initialPhoto);
 
     const selectedServices = () =>
       inputs
@@ -590,7 +549,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
         ?.toggleAttribute('data-clean-sweep', input.checked && !input.matches(':focus-visible'));
       if (input.checked) {
         const target = slides.findIndex((slide) => slide.dataset.galleryService === input.value);
-        if (target >= 0) showPhoto(target);
+        if (target >= 0) void showPhoto(target);
       }
       updateSelection();
     });

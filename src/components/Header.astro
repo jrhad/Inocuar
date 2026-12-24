@@ -41,8 +41,8 @@ const links = [
 
   <nav id="mobile-menu" class="mobile-nav lg:hidden" aria-label="Navegación móvil" hidden inert>
     <div class="shell mobile-nav-inner">
-      {links.map((link) => (
-        <a href={link.href} data-nav-section={link.section} aria-current={link.href === Astro.url.pathname ? 'page' : undefined}>
+      {links.map((link, index) => (
+        <a href={link.href} style={`--menu-item: ${index}`} data-nav-section={link.section} aria-current={link.href === Astro.url.pathname ? 'page' : undefined}>
           <span class="mobile-nav-drop" aria-hidden="true"></span>
           <span>{link.label}</span>
           <ArrowUpRight size={21} aria-hidden="true" />
@@ -153,80 +153,28 @@ const links = [
   }
 
   if (toggle && mobileMenu) {
-    let menuAnimation: Animation | undefined;
-
-    const closeMenu = (immediately = false) => {
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Abrir menú');
-      mobileMenu.inert = true;
-
-      if (mobileMenu.hidden) return;
-      const style = getComputedStyle(mobileMenu);
-      const start = { opacity: style.opacity, transform: style.transform };
-      menuAnimation?.cancel();
-
-      if (immediately || reducedMotion.matches || !mobileMenu.animate) {
-        mobileMenu.hidden = true;
-        return;
-      }
-
-      const animation = mobileMenu.animate([start, { opacity: 0, transform: 'translateY(-8px)' }], {
-        duration: 180,
-        easing: 'cubic-bezier(.22, 1, .36, 1)',
-        fill: 'forwards',
-      });
-      menuAnimation = animation;
-      animation.onfinish = () => {
-        if (menuAnimation !== animation) return;
-        mobileMenu.hidden = true;
-        animation.cancel();
-      };
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setMenu = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      mobileMenu.inert = !open;
+      mobileMenu.toggleAttribute('data-open', open);
     };
 
-    toggle.addEventListener('click', () => {
-      if (toggle.getAttribute('aria-expanded') === 'true') {
-        closeMenu();
-        return;
-      }
-
-      const start = mobileMenu.hidden
-        ? { opacity: 0, transform: 'translateY(-8px)' }
-        : { opacity: getComputedStyle(mobileMenu).opacity, transform: getComputedStyle(mobileMenu).transform };
-      menuAnimation?.cancel();
-      toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Cerrar menú');
-      mobileMenu.hidden = false;
-      mobileMenu.inert = false;
-
-      if (!reducedMotion.matches && mobileMenu.animate) {
-        const animation = mobileMenu.animate([start, { opacity: 1, transform: 'translateY(0)' }], {
-          duration: 230,
-          easing: 'cubic-bezier(.22, 1, .36, 1)',
-          fill: 'both',
-        });
-        menuAnimation = animation;
-        animation.onfinish = () => animation.cancel();
-      }
-    });
-
-    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu(true)));
+    mobileMenu.hidden = false;
+    toggle.addEventListener('click', () => setMenu(!isOpen()));
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !mobileMenu.hidden) {
-        closeMenu(true);
+      if (event.key === 'Escape' && isOpen()) {
         toggle.focus();
+        setMenu(false);
       }
     });
     document.addEventListener('click', (event) => {
-      if (event.target instanceof Node && !header?.contains(event.target) && !mobileMenu.hidden) closeMenu();
+      if (isOpen() && event.target instanceof Node && !header?.contains(event.target)) setMenu(false);
     });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
-      if (event.matches) closeMenu(true);
-    });
-    reducedMotion.addEventListener('change', (event) => {
-      if (event.matches) {
-        menuAnimation?.cancel();
-        if (toggle.getAttribute('aria-expanded') === 'false') mobileMenu.hidden = true;
-      }
+      if (event.matches) setMenu(false);
     });
   }
 </script>

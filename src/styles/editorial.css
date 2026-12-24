@@ -180,23 +180,7 @@
 .contact-service-option:has(input:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
 .contact-service-visual { position: relative; flex: none; width: 2.75rem; height: 2.75rem; }
 .contact-service-glyph { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid #484848; border-radius: .65rem; background: #1c1c1c; color: #d0d0d0; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
-.contact-service-check {
-  position: absolute;
-  bottom: -.15rem;
-  right: -.2rem;
-  display: grid;
-  place-items: center;
-  width: 1.18rem;
-  height: 1.18rem;
-  border: 1px solid #aaa;
-  border-radius: .36rem;
-  color: var(--ink);
-  background: #191919;
-}
-.contact-service-check svg { opacity: 0; }
 .contact-service-option input:checked + .contact-service-visual .contact-service-glyph { border-color: #885130; background: #3c291d; color: var(--orange); }
-.contact-service-option input:checked + .contact-service-visual .contact-service-check { background: var(--orange); border-color: var(--orange); }
-.contact-service-option input:checked + .contact-service-visual .contact-service-check svg { opacity: 1; }
 .contact-service-drop, .contact-service-spark { position: absolute; right: 0; top: .25rem; opacity: 0; pointer-events: none; }
 .contact-service-drop { color: #ffc49a; }
 .contact-service-spark { color: #fff0dd; }
@@ -209,7 +193,6 @@
   .contact-service-option[data-clean-sweep] .contact-service-glyph svg { animation: contact-glyph-pop 240ms var(--ease); }
   .contact-service-option[data-clean-sweep] .contact-service-drop { animation: contact-clean-drop 250ms var(--ease); }
   .contact-service-option[data-clean-sweep] .contact-service-spark { animation: contact-clean-spark 250ms var(--ease) 35ms; }
-  .contact-service-option[data-clean-sweep] .contact-service-check { animation: contact-check-tap 160ms var(--ease); }
 }
 @keyframes contact-glyph-pop { from { transform: scale(.9); } 45% { transform: scale(1.12); } to { transform: scale(1); } }
 @keyframes contact-clean-drop {
@@ -221,11 +204,6 @@
   from { transform: translate(-.3rem, .35rem) scale(.9); opacity: 0; }
   24% { opacity: 1; }
   to { transform: translate(.55rem, -.68rem) scale(1.05); opacity: 0; }
-}
-@keyframes contact-check-tap {
-  from { transform: scale(.92); }
-  48% { transform: scale(1.12); }
-  to { transform: scale(1); }
 }
 .contact-channel-heading { font-size: 1.15rem; font-weight: 650; margin: 1.5rem 0 .75rem; padding-top: 1.2rem; border-top: 1px solid #3b3b3b; }
 .contact-page-panel .channel { background: #282828; }
