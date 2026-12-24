@@ -1,9 +1,11 @@
 ---
-import { ArrowUpRight, Camera, MessageCircle } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
+import SocialIcon from './SocialIcon.astro';
 
 const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '573001516187').trim();
 const hasWhatsapp = /^\d{8,15}$/.test(whatsappNumber);
-const message = 'Hola, Inocuar. Quisiera conocer sus servicios de limpieza y desinfección para una planta de alimentos.';
+const message =
+  'Hola, Inocuar. Quisiera conocer sus servicios de limpieza y desinfección para una planta de alimentos.';
 const whatsappUrl = hasWhatsapp
   ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
   : null;
@@ -12,28 +14,53 @@ const { variant = 'dark' } = Astro.props;
 
 <div class:list={['contact-channels', `contact-channels-${variant}`]}>
   <div class="channel" data-reveal>
-    <span class="channel-icon"><MessageCircle size={28} strokeWidth={1.8} aria-hidden="true" /></span>
+    <span class="channel-icon">
+      <SocialIcon name="whatsapp" size={28} />
+    </span>
     <div class="channel-copy">
       <h3>WhatsApp</h3>
-      <p>{hasWhatsapp ? 'Conversa directamente con nuestro equipo.' : 'Número de contacto pendiente de confirmación.'}</p>
+      <p>
+        {hasWhatsapp
+          ? 'Conversa directamente con nuestro equipo.'
+          : 'Número de contacto pendiente de confirmación.'}
+      </p>
     </div>
     {whatsappUrl ? (
-      <a class="button channel-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-whatsapp-link data-whatsapp-number={whatsappNumber}>
+      <a
+        class="button channel-button"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-whatsapp-link
+        data-whatsapp-number={whatsappNumber}
+      >
         Escribir <ArrowUpRight size={19} aria-hidden="true" />
       </a>
     ) : (
-      <button class="button channel-button" type="button" disabled aria-label="WhatsApp pendiente de confirmación">
+      <button
+        class="button channel-button"
+        type="button"
+        disabled
+        aria-label="WhatsApp pendiente de confirmación"
+      >
         Escribir <ArrowUpRight size={19} aria-hidden="true" />
       </button>
     )}
   </div>
   <div class="channel" data-reveal>
-    <span class="channel-icon"><Camera size={28} strokeWidth={1.8} aria-hidden="true" /></span>
+    <span class="channel-icon">
+      <SocialIcon name="instagram" size={28} />
+    </span>
     <div class="channel-copy">
       <h3>Instagram</h3>
       <p>@inocuarldtotal</p>
     </div>
-    <a class="button channel-button" href="https://www.instagram.com/inocuarldtotal/" target="_blank" rel="noopener noreferrer">
+    <a
+      class="button channel-button"
+      href="https://www.instagram.com/inocuarldtotal/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Visitar perfil <ArrowUpRight size={19} aria-hidden="true" />
     </a>
   </div>
