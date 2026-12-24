@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { ArrowUpRight, Menu, X } from '@lucide/astro';
+import logo from '../assets/inocuar-logo-transparente.png';
 
 const onHome = Astro.url.pathname === '/';
 const links = [
@@ -15,7 +17,7 @@ const links = [
 <header class="site-header">
   <div class="shell header-inner">
     <a href="/" class="brand-link" aria-label="Inocuar — Inicio">
-      <img src="/images/inocuar-logo.png" alt="Inocuar, limpieza y desinfección total" width="217" height="124" />
+      <Image src={logo} alt="Inocuar, limpieza y desinfección total" width={132} densities={[1, 2]} format="webp" loading="eager" />
     </a>
 
     <nav class="desktop-nav hidden lg:flex" aria-label="Navegación principal">

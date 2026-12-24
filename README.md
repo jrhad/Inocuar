@@ -17,7 +17,7 @@ El número de WhatsApp confirmado es `+57 300 151 6187`. Para cambiarlo, copiar 
 
 El botón de WhatsApp abre una conversación directa con un mensaje predefinido. Si se configura un número vacío o inválido, el botón aparece deshabilitado. El enlace al Instagram facilitado por Inocuar está habilitado.
 
-Cada tarjeta del catálogo lleva a `/contacto/` con el servicio seleccionado. El formulario de contacto permite cambiar esa selección y actualizar el mensaje de WhatsApp sin enviar ni almacenar datos localmente.
+Cada tarjeta del catálogo lleva a `/contacto/` con el servicio seleccionado. En contacto se pueden seleccionar varios servicios o dejar la consulta general. El mensaje de WhatsApp se actualiza con toda la selección.
 
 ## Compilación
 

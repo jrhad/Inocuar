@@ -1,36 +1,51 @@
 ---
-import { ArrowUpRight, Camera } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import { ArrowUp, ArrowUpRight, Camera, ClipboardList } from '@lucide/astro';
+import logo from '../assets/inocuar-logo-transparente.png';
+
 const year = new Date().getFullYear();
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#sectores', label: 'Sectores' },
+  { href: '/#proceso', label: 'Proceso' },
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/contacto/', label: 'Contacto' },
+];
 ---
 
 <footer class="site-footer">
   <div class="shell">
-    <div class="footer-main grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-      <div class="footer-brand lg:col-span-5">
+    <div class="footer-main" data-reveal>
+      <div class="footer-brand" data-reveal-item>
         <a class="brand-link" href="/" aria-label="Inocuar — Inicio">
-          <img src="/images/inocuar-logo.png" alt="Inocuar" width="217" height="124" />
+          <Image src={logo} alt="Inocuar" width={165} densities={[1, 2]} format="webp" />
         </a>
         <p>Expertos en gestión de limpieza y desinfección de plantas de alimentos.</p>
       </div>
-      <nav class="footer-nav lg:col-span-3" aria-label="Navegación del pie de página">
-        <a href="/">Inicio</a>
-        <a href="/#servicios">Servicios</a>
-        <a href="/#sectores">Sectores</a>
-        <a href="/#proceso">Proceso</a>
-        <a href="/#nosotros">Nosotros</a>
-        <a href="/contacto/">Contacto</a>
+      <nav class="footer-nav" aria-labelledby="footer-nav-title" data-reveal-item>
+        <h2 id="footer-nav-title" class="footer-heading">Explora Inocuar</h2>
+        <ul>
+          {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
       </nav>
-      <div class="footer-social lg:col-span-4">
-        <a href="https://www.instagram.com/inocuarldtotal/" target="_blank" rel="noopener noreferrer" class="social-link">
-          <Camera size={21} aria-hidden="true" />
-          @inocuarldtotal
+      <div class="footer-contact" data-reveal-item>
+        <h2 class="footer-heading">Hablemos</h2>
+        <a href="/contacto/#canales" class="footer-action footer-action-primary">
+          <ClipboardList size={19} aria-hidden="true" />
+          <span>Cotiza tu servicio</span>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+        <a href="https://www.instagram.com/inocuarldtotal/" target="_blank" rel="noopener noreferrer" class="footer-action">
+          <Camera size={19} aria-hidden="true" />
+          <span>@inocuarldtotal</span>
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
     </div>
-    <div class="footer-bottom flex flex-wrap items-center justify-between gap-4">
+    <div class="footer-bottom">
       <p>© {year} Inocuar Limpieza y Desinfección Total.</p>
-      <a href="#contenido" class="back-top">Volver arriba <span aria-hidden="true">↑</span></a>
+      <a href="#contenido" class="back-top">Volver arriba <span aria-hidden="true"><ArrowUp size={17} /></span></a>
     </div>
   </div>
 </footer>

@@ -24,15 +24,15 @@
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
-    "mtime": 1798056697.7034187,
-    "seen": 1798057415.7404864,
-    "ast_hash": "ff3676493c7732302cd437cd5e65c2a3",
+    "mtime": 1798133086.0722284,
+    "seen": 1798133104.0344913,
+    "ast_hash": "c95ed06a2c117856e90f51f9b1749323",
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
-    "mtime": 1798058878.5497985,
-    "seen": 1798058891.3171282,
-    "ast_hash": "9122fb8c329df4184365bdd05d6e2fa8",
+    "mtime": 1798133085.885581,
+    "seen": 1798133104.0344937,
+    "ast_hash": "5491c69077a10d6a3341b715d606b90a",
     "semantic_hash": ""
   },
   "src/layouts/BaseLayout.astro": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/pages/contacto.astro": {
-    "mtime": 1798059365.3374896,
-    "seen": 1798059456.3123236,
-    "ast_hash": "7c74ed6ecbd66765f043960444bd3d8c",
+    "mtime": 1798133410.3918314,
+    "seen": 1798133426.491727,
+    "ast_hash": "806f6ab89dd41807c79df46b2f917106",
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798060294.4937363,
-    "seen": 1798060316.191119,
-    "ast_hash": "2306dc7da844fc3cb5381dd00d4d863f",
+    "mtime": 1798128361.8125527,
+    "seen": 1798128377.025893,
+    "ast_hash": "71ea6ae8c54619cc504edc328b154fc1",
     "semantic_hash": ""
   },
   "kode-diy-analysis/informe.md": {
@@ -213,6 +213,12 @@
     "mtime": 1798056400.1175935,
     "seen": 1798057415.740525,
     "ast_hash": "3eb5cb135d9ea70c755133742b07bfc0",
+    "semantic_hash": ""
+  },
+  "src/assets/inocuar-logo-transparente.png": {
+    "mtime": 1798132963.9286458,
+    "seen": 1798133104.0345285,
+    "ast_hash": "a7d049b581bc03af9669552b78f0ee62",
     "semantic_hash": ""
   },
   "package-lock.json": {

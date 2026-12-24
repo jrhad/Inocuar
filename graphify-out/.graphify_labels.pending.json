@@ -6,5 +6,6 @@
   "4": "package.json",
   "5": "Header.astro",
   "6": "scenes.ts",
-  "7": "SectorGrid.astro"
+  "7": "SectorGrid.astro",
+  "8": "contacto.astro"
 }
