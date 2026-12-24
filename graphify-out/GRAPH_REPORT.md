@@ -1,17 +1,17 @@
 # Graph Report - Limp  (2026-12-24)
 
 ## Corpus Check
-- 19 files · ~64,244 words
+- 19 files · ~64,335 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .css 2, .example 1, (none) 1)
 
 ## Summary
-- 154 nodes · 212 edges · 10 communities (9 shown, 1 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.87)
+- 157 nodes · 216 edges · 10 communities (9 shown, 1 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `75c05711`
+- Built from commit: `5fd9babe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,7 +25,7 @@
 - scenes.ts
 - SectorGrid.astro
 - contacto.astro
-- scripts
+- motion.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `@lucide/astro` - 10 edges
@@ -66,7 +66,7 @@ Nodes (5): Compilación, Contacto por WhatsApp, Desarrollo local, Inocuar Web, R
 
 ### Community 4 - "package.json"
 Cohesion: 0.11
-Nodes (21): dependencies, animejs@^5.1.0, astro@^7.5.3, @fontsource-variable/dm-sans@^5.2.8, @fontsource-variable/outfit@^5.2.8, @lucide/astro@^1.96.0, tailwindcss@^4.1.18, @tailwindcss/vite@^4.1.18 (+13 more)
+Nodes (22): dependencies, animejs@^5.1.0, astro@^7.5.3, @fontsource-variable/dm-sans@^5.2.8, @fontsource-variable/outfit@^5.2.8, @lucide/astro@^1.96.0, tailwindcss@^4.1.18, @tailwindcss/vite@^4.1.18 (+14 more)
 
 ### Community 5 - "Header.astro"
 Cohesion: 0.24
@@ -80,9 +80,9 @@ Nodes (24): cards, clamp(), configureScenes(), count, goToOffset(), hero, heroCo
 Cohesion: 0.09
 Nodes (22): back, clear, form, frequencies, gallery, galleryTitle, hoverPointer, installations (+14 more)
 
-### Community 9 - "scripts"
-Cohesion: 0.50
-Nodes (4): scripts, build, dev, preview
+### Community 9 - "motion.ts"
+Cohesion: 0.38
+Nodes (5): canPlayDesktop(), desktopEntrance, motionPreference, play(), reveal()
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -91,13 +91,13 @@ Nodes (4): scripts, build, dev, preview
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `clamp()` connect `scenes.ts` to `Kode.diy — análisis de diseño y movimiento`?**
-  _High betweenness centrality (0.170) - this node is a cross-community bridge._
+  _High betweenness centrality (0.168) - this node is a cross-community bridge._
 - **Should `Kode.diy — análisis de diseño y movimiento` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Why does `4. Diseño responsive` connect `Kode.diy — análisis de diseño y movimiento` to `scenes.ts`?**
-  _High betweenness centrality (0.160) - this node is a cross-community bridge._
+  _High betweenness centrality (0.157) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.11231884057971014 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10869565217391304 - nodes in this community are weakly interconnected._
 - **Should `scenes.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.11 - nodes in this community are weakly interconnected._
 - **Should `contacto.astro` be split into smaller, more focused modules?**

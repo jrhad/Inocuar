@@ -271,6 +271,26 @@
   .quote-progress span, .quote-choice { transition: none; }
 }
 
+/* Touch entrances keep text readable from the first frame and leave no fill after playing. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-soft-intro] .headline-line { overflow: visible; }
+  [data-soft-intro] :is([data-intro-line], [data-intro], [data-intro-caption]), [data-soft-reveal] {
+    animation: soft-content-enter 440ms var(--ease) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-soft-intro] .headline-line:nth-of-type(2) [data-intro-line] { animation-delay: 65ms; }
+  [data-soft-intro] [data-intro] { animation-delay: 110ms; }
+  [data-soft-intro] [data-intro-caption] { animation-delay: 150ms; }
+  [data-soft-intro] .hero-image[data-hero-image-ready] { animation: hero-expand-left 1050ms var(--ease); }
+}
+@keyframes soft-content-enter {
+  from { transform: translateY(8px); opacity: .84; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes hero-expand-left {
+  from { clip-path: inset(0 0 0 68%); }
+  to { clip-path: inset(0); }
+}
+
 /* Subtle changes of tone and depth follow the scroll instead of running continuously. */
 @keyframes manifesto-tone {
   from { background-color: #121212; }
