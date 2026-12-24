@@ -1,10 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowUp, ArrowUpRight, ClipboardList } from '@lucide/astro';
+import { ArrowUp, ArrowUpRight, ClipboardList, MapPin } from '@lucide/astro';
 import SocialIcon from './SocialIcon.astro';
 import logo from '../assets/inocuar-logo-transparente.png';
 
 const year = new Date().getFullYear();
+const street = 'Carrera 46 #38-62';
+const building = 'Edificio Urubamba';
+const city = 'Medellín, Colombia';
+const mapDestination = encodeURIComponent(`${building}, ${street}, ${city}`);
+const mapUrl = `https://maps.google.com/maps?q=${mapDestination}&z=17&hl=es&output=embed`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`;
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/#servicios', label: 'Servicios' },
@@ -53,8 +59,42 @@ const links = [
           <span>@inocuarldtotal</span>
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
+        <a
+          href="https://www.facebook.com/p/Inocuar-Limpieza-y-Desinfecci%C3%B3n-Total-61550852336353/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-action"
+        >
+          <SocialIcon name="facebook" size={19} />
+          <span>Facebook</span>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
       </div>
     </div>
+    <section class="footer-location" id="ubicacion" aria-labelledby="footer-location-title">
+      <div class="footer-location-details">
+        <h2 id="footer-location-title" class="footer-heading">
+          <MapPin size={20} aria-hidden="true" /> Ubicación
+        </h2>
+        <address>
+          <strong>{building}, oficina 901</strong>
+          <span>{street}, barrio San Diego</span>
+          <span>050012 {city}</span>
+        </address>
+        <a href={directionsUrl} target="_blank" rel="noopener noreferrer" class="footer-directions">
+          Cómo llegar <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+      <iframe
+        class="footer-map"
+        src={mapUrl}
+        title="Mapa del Edificio Urubamba en Medellín"
+        width="680"
+        height="250"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </section>
     <div class="footer-bottom">
       <p>© {year} Inocuar Limpieza y Desinfección Total.</p>
       <a href="#contenido" class="back-top">

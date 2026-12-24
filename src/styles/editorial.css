@@ -318,11 +318,22 @@
 }
 
 @media (max-width: 767px) {
-  .cinematic-hero { padding-bottom: 1.8rem; }
-  .cinematic-stage .hero-content { padding-top: .5rem; padding-bottom: 1.9rem; }
-  .cinematic-stage .hero-title { font-size: clamp(3.28rem, 11.8vw, 5.5rem); line-height: .94; letter-spacing: -.045em; }
-  .cinematic-stage .hero-image-frame { height: clamp(340px, 91vw, 480px); }
-  .cinematic-stage .hero-image-caption { left: .75rem; right: auto; gap: .65rem; }
+  .cinematic-hero { padding: .45rem 0 1.8rem; }
+  .cinematic-stage { min-height: clamp(30rem, 67svh, 37rem); overflow: clip; border-radius: 1.35rem; background: var(--ink); }
+  .cinematic-stage .hero-content { padding: clamp(1rem, 5vw, 2rem) clamp(1rem, 5vw, 2rem) 4.7rem; }
+  .cinematic-stage .hero-title { font-size: clamp(2.4rem, 11.5vw, 5.5rem); line-height: .94; letter-spacing: -.045em; }
+  .cinematic-stage .hero-description { max-width: 31ch; margin-top: .9rem; font-size: 1.06rem; color: #ededed; }
+  .cinematic-stage .hero-actions { margin-top: 1.15rem; }
+  .cinematic-stage .hero-note { margin-top: 1.1rem; }
+  .cinematic-stage .hero-visual { position: absolute; inset: 0; }
+  .cinematic-window { position: absolute; }
+  .cinematic-stage .hero-image-frame { height: 100%; border-radius: 0; }
+  .cinematic-stage .hero-image { object-position: 69% center; mask-image: none; -webkit-mask-image: none; }
+  .cinematic-scrim { background: linear-gradient(160deg, #080808eb 0%, #080808c4 34%, #08080886 64%, #08080822 100%); }
+  .cinematic-stage :is(.hero-orbit, .image-tab) { display: none; }
+  .cinematic-stage .hero-image-caption { left: .85rem; right: auto; bottom: .85rem; gap: .65rem; }
+  .cinematic-scroll { position: absolute; left: auto; right: .85rem; bottom: .85rem; margin-top: 0; background: #101010d9; }
+  .cinematic-stage .button-outline:not(:hover) { background: #101010a6; border-color: #979797; }
   .manifesto { padding-block: 4.3rem; }
   .manifesto-title { letter-spacing: -.045em; }
   .manifesto-head p { margin-top: 1.2rem; }
@@ -364,7 +375,6 @@
 }
 
 @media (max-width: 359px) {
-  .cinematic-stage .hero-title { font-size: 2.65rem; }
   .manifesto-title { font-size: 2.55rem; }
   .manifesto-stat strong { font-size: 3rem; }
   .catalog-content h3 { font-size: 1.5rem; }

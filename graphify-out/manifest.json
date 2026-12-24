@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
-    "mtime": 1798134743.1590118,
-    "seen": 1798135257.9710379,
-    "ast_hash": "9b97821466bb8c80bfb55b4ba176f9cb",
+    "mtime": 1798136404.8739755,
+    "seen": 1798136443.7182777,
+    "ast_hash": "649a982a5bcadb999851e0159c1a3f38",
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/components/SocialIcon.astro": {
-    "mtime": 1798134743.1721387,
-    "seen": 1798135257.9710538,
-    "ast_hash": "496971961d4baefbeb921ee42d44adfc",
+    "mtime": 1798136404.5400524,
+    "seen": 1798136443.7183008,
+    "ast_hash": "5a007806e4c3fa9cd4cd1947d79547a9",
     "semantic_hash": ""
   },
   "package-lock.json": {
