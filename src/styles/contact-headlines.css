@@ -1,0 +1,19 @@
+/* Fit each phrase to its column instead of sizing it against the viewport. */
+.contact-page-heading,
+.contact-finale .contact-intro {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.contact-page-title,
+.contact-finale-title {
+  font-size: clamp(1.5rem, 14cqw, 6.5rem);
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+.contact-page-title .headline-line,
+.contact-page-title [data-intro-line],
+.contact-finale-title > span {
+  white-space: nowrap;
+}

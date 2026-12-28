@@ -50,7 +50,8 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
             </span>
           </h1>
           <p data-intro>
-            Selecciona los servicios que necesita tu instalación y prepara tu solicitud de cotización.
+            Selecciona los servicios que necesita tu instalación y prepara tu solicitud de
+            cotización.
           </p>
         </div>
         <section
@@ -79,7 +80,9 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                     draggable="false"
                   />
                 ) : (
-                  <div class="service-media-symbol" aria-hidden="true"><service.icon strokeWidth={1.25} /></div>
+                  <div class="service-media-symbol" aria-hidden="true">
+                    <service.icon strokeWidth={1.25} />
+                  </div>
                 )}
               </div>
             ))}
@@ -175,17 +178,6 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                 Con estos datos podemos orientar la cotización a tu operación.
               </p>
               <fieldset class="quote-choice-group">
-                <legend>Tipo de instalación</legend>
-                <div class="quote-choices">
-                  {installations.map((installation) => (
-                    <label class="quote-choice">
-                      <input type="radio" name="installation" value={installation} required />
-                      <span>{installation}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset class="quote-choice-group">
                 <legend>Frecuencia</legend>
                 <div class="quote-choices">
                   {frequencies.map((frequency) => (
@@ -204,13 +196,13 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
               <div class="quote-fields">
                 <label>
                   Ciudad
-                  <input
-                    name="city"
-                    autocomplete="address-level2"
-                    placeholder="¿Dónde está tu instalación?"
-                    maxlength="80"
-                    required
-                  />
+                  <select name="city" autocomplete="address-level2" required>
+                    <option value="" disabled selected>
+                      Selecciona una ciudad
+                    </option>
+                    <option value="Medellín">Medellín</option>
+                    <option value="Bogotá">Bogotá</option>
+                  </select>
                 </label>
                 <label>
                   Cámaras o áreas <small>Opcional</small>
@@ -313,7 +305,13 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
   function scheduleRotation() {
     window.clearTimeout(rotationTimer);
     const hovered = hoverPointer.matches && gallery?.matches(':hover');
-    if (slides.length < 2 || !galleryVisible || document.hidden || motionPreference.matches || hovered) {
+    if (
+      slides.length < 2 ||
+      !galleryVisible ||
+      document.hidden ||
+      motionPreference.matches ||
+      hovered
+    ) {
       return;
     }
 
@@ -348,10 +346,13 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
 
   if (gallery && slides.length > 1) {
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        galleryVisible = entry.isIntersecting;
-        scheduleRotation();
-      }, { threshold: 0.15 });
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          galleryVisible = entry.isIntersecting;
+          scheduleRotation();
+        },
+        { threshold: 0.15 },
+      );
       observer.observe(gallery);
     }
     gallery.addEventListener('pointerenter', scheduleRotation);
@@ -511,7 +512,9 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (step === panels.length - 1) return;
-      for (const input of panels[step].querySelectorAll('input')) {
+      for (const input of panels[step].querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        'input, select',
+      )) {
         if (input.type === 'text' && input.required) {
           input.setCustomValidity(input.value.trim() ? '' : 'Completa este campo.');
         }
@@ -551,3 +554,32 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
     form.hidden = false;
   }
 </script>
+
+<style>
+  .quote-fields select {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0.65rem 2.5rem 0.65rem 0.75rem;
+    border: 1px solid #575757;
+    border-radius: 0.65rem;
+    appearance: none;
+    background-color: #252525;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23e6e0db' stroke-width='1.8'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    color: var(--white);
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 450;
+    cursor: pointer;
+  }
+
+  .quote-fields select:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+</style>
