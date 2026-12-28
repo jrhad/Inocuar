@@ -105,7 +105,9 @@ function configureScenes() {
 
   if (scene && sticky && viewport && track && cards.length) {
     const wasPinned = scene.classList.contains('is-pinned');
-    const pinned = pinnedPreference.matches;
+    scene.classList.toggle('is-pinned', pinnedPreference.matches);
+    const stickyTop = Number.parseFloat(getComputedStyle(sticky).top);
+    const pinned = pinnedPreference.matches && sticky.offsetHeight <= window.innerHeight - stickyTop + 1;
     scene.classList.toggle('is-pinned', pinned);
 
     if (!pinned) {

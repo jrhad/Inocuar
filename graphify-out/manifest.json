@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798054723.9986668,
-    "seen": 1798055140.6038475,
-    "ast_hash": "3ec3d98ac49895f4901a54a093248d6b",
+    "mtime": 1798485941.351715,
+    "seen": 1798486027.599215,
+    "ast_hash": "8aca438828535c010c286b5f6ce85806",
     "semantic_hash": ""
   },
   "src/components/ContactChannels.astro": {
@@ -24,33 +24,33 @@
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
-    "mtime": 1798138789.012042,
-    "seen": 1798138811.723193,
-    "ast_hash": "1e162d71696ca8660d713cb213b6fd22",
+    "mtime": 1798485858.5019302,
+    "seen": 1798486027.5992274,
+    "ast_hash": "5421bb2425b8af6d19e9602840d667ee",
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
-    "mtime": 1798133931.0084856,
-    "seen": 1798133962.4841657,
-    "ast_hash": "0a9290dd1cbfc048837b57c9722cf509",
+    "mtime": 1798485901.6856349,
+    "seen": 1798486027.5992305,
+    "ast_hash": "58710129f21b00de7022bc2903e1a438",
     "semantic_hash": ""
   },
   "src/layouts/BaseLayout.astro": {
-    "mtime": 1798134606.211561,
-    "seen": 1798135257.9710603,
-    "ast_hash": "cc1c158779ac1eece6f1a27d261fec0e",
+    "mtime": 1798485944.1267674,
+    "seen": 1798486027.5992482,
+    "ast_hash": "b9ac447ea6dce4c22838791eae3ac466",
     "semantic_hash": ""
   },
   "src/pages/contacto.astro": {
-    "mtime": 1798135471.0471435,
-    "seen": 1798135484.3338401,
-    "ast_hash": "4516c3097640ea72affa4f497f53b3a0",
+    "mtime": 1798485813.9374735,
+    "seen": 1798486027.5992508,
+    "ast_hash": "043e097dbb0a43406dc4d78b2cfb7691",
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1798059365.6589174,
-    "seen": 1798059456.3123274,
-    "ast_hash": "6b917973e716640d718364da97f5b3cb",
+    "mtime": 1798485858.7820387,
+    "seen": 1798486027.5992534,
+    "ast_hash": "ec9990134864a81888124c009d5a987e",
     "semantic_hash": ""
   },
   "README.md": {
@@ -126,33 +126,33 @@
     "semantic_hash": ""
   },
   "src/components/InterventionProcess.astro": {
-    "mtime": 1798056697.2059474,
-    "seen": 1798057415.740489,
-    "ast_hash": "d01ca0bacef1d5b1f4cabd0096ce0bb0",
+    "mtime": 1798485901.9510088,
+    "seen": 1798486027.5992336,
+    "ast_hash": "681fbd4ab478d8ffc7b2a6fb495df56f",
     "semantic_hash": ""
   },
   "src/components/SectorGrid.astro": {
-    "mtime": 1798056564.0877154,
-    "seen": 1798057415.7404916,
-    "ast_hash": "fa88d8a76c553e02f788c1af8e766399",
+    "mtime": 1798485901.8165295,
+    "seen": 1798486027.5992362,
+    "ast_hash": "c87675c98105ae12b7374aeaf1adc7d7",
     "semantic_hash": ""
   },
   "src/components/ServicesGallery.astro": {
-    "mtime": 1798056696.9950888,
-    "seen": 1798057415.7404926,
-    "ast_hash": "ced4c4cece96d28f7e37381da908dd46",
+    "mtime": 1798485858.2277935,
+    "seen": 1798486027.5992389,
+    "ast_hash": "8f5ee0bbf00071c5fe0954cb9812cf88",
     "semantic_hash": ""
   },
   "src/data/services.ts": {
-    "mtime": 1798056563.550133,
-    "seen": 1798057415.7404938,
-    "ast_hash": "de60818a46c31fc4be5a0c5dc8f86cd5",
+    "mtime": 1798485783.5665514,
+    "seen": 1798486027.5992458,
+    "ast_hash": "316aa7cdd9e214a141c52846ed4b20bd",
     "semantic_hash": ""
   },
   "src/scripts/scenes.ts": {
-    "mtime": 1798137588.9316354,
-    "seen": 1798137612.1076126,
-    "ast_hash": "84400ff823d1495c83ddc23b325db44b",
+    "mtime": 1798486125.1085944,
+    "seen": 1798486133.3186116,
+    "ast_hash": "55b5145e19b684abf0cfe2d7747d2569",
     "semantic_hash": ""
   },
   "src/assets/beverage-line.png": {
@@ -233,10 +233,94 @@
     "ast_hash": "5a007806e4c3fa9cd4cd1947d79547a9",
     "semantic_hash": ""
   },
+  "src/assets/fonts/montserrat-OFL.txt": {
+    "mtime": 1798485877.9818523,
+    "seen": 1798486027.5992675,
+    "ast_hash": "2fdec60339ef243dcaca42a0c7bce717",
+    "semantic_hash": ""
+  },
+  "src/assets/fonts/open-sans-OFL.txt": {
+    "mtime": 1798485878.1929479,
+    "seen": 1798486027.59927,
+    "ast_hash": "2f74ec5e0b1fbcd6869e9224d7b4d600",
+    "semantic_hash": ""
+  },
+  "Marca/Brand-Book-INOCUAR-ZENPRA.pdf": {
+    "mtime": 1798485435.7834053,
+    "seen": 1798486027.5992725,
+    "ast_hash": "5ab0bb00ecdb38a1f698e6834078e57d",
+    "semantic_hash": ""
+  },
+  "Marca/Logo_Master.png": {
+    "mtime": 1798485473.1028535,
+    "seen": 1798486027.599275,
+    "ast_hash": "9ded7a7aceb0bb3251723e275b68d36e",
+    "semantic_hash": ""
+  },
+  "Marca/Logo_Master_Orange.png": {
+    "mtime": 1798485483.5045161,
+    "seen": 1798486027.5992787,
+    "ast_hash": "8638bbc5a29686b649d6d50bcd5c3cb6",
+    "semantic_hash": ""
+  },
+  "Marca/Logo_Master_black.png": {
+    "mtime": 1798485479.3558457,
+    "seen": 1798486027.5992806,
+    "ast_hash": "cc3f44c2d7984e2b261feeae654307e2",
+    "semantic_hash": ""
+  },
+  "Marca/Logo_Master_white.png": {
+    "mtime": 1798485488.3176258,
+    "seen": 1798486027.5992827,
+    "ast_hash": "cd9ea029b11c914ebae66d93463ff931",
+    "semantic_hash": ""
+  },
+  "Marca/Sello_Black.png": {
+    "mtime": 1798485492.2594764,
+    "seen": 1798486027.599285,
+    "ast_hash": "6844ce8e24ef1ee118bc94c47fbd0920",
+    "semantic_hash": ""
+  },
+  "Marca/Sello_Master_base.png": {
+    "mtime": 1798485498.428995,
+    "seen": 1798486027.5992868,
+    "ast_hash": "8871c7f8d209512b9e2323e28bf0fdff",
+    "semantic_hash": ""
+  },
+  "Marca/Sello_Orange.png": {
+    "mtime": 1798485501.6740975,
+    "seen": 1798486027.599289,
+    "ast_hash": "4053d30ad25b5d975f6d375fbbf2f525",
+    "semantic_hash": ""
+  },
+  "Marca/Sello_white.png": {
+    "mtime": 1798485505.9641151,
+    "seen": 1798486027.5992908,
+    "ast_hash": "8cdc8388f2b0c738587c258c7a5c639d",
+    "semantic_hash": ""
+  },
+  "public/images/inocuar-favicon.png": {
+    "mtime": 1798485694.352811,
+    "seen": 1798486027.5993032,
+    "ast_hash": "02f4df4cff5e651d4ee1c22fe2fded9d",
+    "semantic_hash": ""
+  },
+  "src/assets/brand/inocuar-master.png": {
+    "mtime": 1798485473.1028535,
+    "seen": 1798486027.5993102,
+    "ast_hash": "9ded7a7aceb0bb3251723e275b68d36e",
+    "semantic_hash": ""
+  },
+  "src/assets/brand/inocuar-verificacion.png": {
+    "mtime": 1798485498.428995,
+    "seen": 1798486027.599312,
+    "ast_hash": "8871c7f8d209512b9e2323e28bf0fdff",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1798054724.0639186,
-    "seen": 1798055140.6039011,
-    "ast_hash": "df8c57a5276bf56c59fc20fd5fdef2b0",
+    "mtime": 1798485941.400723,
+    "seen": 1798486027.5993495,
+    "ast_hash": "4c6ab1ad33b7d25a77c4c959d4a06cc1",
     "semantic_hash": ""
   }
 }

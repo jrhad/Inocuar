@@ -4,35 +4,17 @@ import {
   ArrowLeft,
   ArrowRight,
   Broom,
-  ChefHat,
   ClipboardCheck,
-  Cylinder,
   Droplet,
   Factory,
-  Fan,
   IdCard,
-  Microscope,
-  Snowflake,
   Sparkles,
   SprayCan,
-  Truck,
-  WavesHorizontal,
 } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import ContactChannels from '../components/ContactChannels.astro';
 import { services } from '../data/services';
-
-const serviceIcons = {
-  'cocinas-industriales': ChefHat,
-  'plantas-de-produccion': Factory,
-  'cuartos-frios': Snowflake,
-  'vehiculos-refrigerados': Truck,
-  'drenajes-y-trampas-de-grasa': WavesHorizontal,
-  'tanques-de-agua': Cylinder,
-  'sistemas-de-extraccion': Fan,
-  'control-atp': Microscope,
-};
 
 const steps = [
   { label: 'Servicios', icon: SprayCan },
@@ -43,16 +25,17 @@ const steps = [
 const installations = [
   'Planta de producción',
   'Cocina industrial',
-  'Bodega de frío',
-  'Flota de vehículos',
+  'Cámara de refrigeración o congelación',
+  'Establecimiento de retail',
+  'Flota de transporte de alimentos',
   'Otra',
 ];
 const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
 ---
 
 <BaseLayout
-  title="Contacto | Inocuar Limpieza y Desinfección Total"
-  description="Ponte en contacto con Inocuar para conversar sobre la limpieza y desinfección de tu planta de alimentos."
+  title="Cotiza tu servicio | INOCUAR"
+  description="Solicita una cotización de limpieza y desinfección para plantas de alimentos, retail, HORECA y transporte de alimentos."
 >
   <section class="contact-page dark-section" aria-labelledby="contact-page-title">
     <div class="shell">
@@ -67,14 +50,13 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
             </span>
           </h1>
           <p data-intro>
-            Cuéntanos qué necesita tu planta. Te ayudamos a definir el servicio de limpieza y
-            desinfección adecuado.
+            Selecciona los servicios que necesita tu instalación y prepara tu solicitud de cotización.
           </p>
         </div>
         <section
           class="contact-page-photo"
           data-contact-gallery
-          aria-label="Fotos de los servicios"
+          aria-label="Servicios del catálogo"
           aria-roledescription="carrusel"
         >
           <div class="contact-gallery-stage">
@@ -86,15 +68,19 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                 data-active={index === 0 ? '' : undefined}
                 aria-hidden={index !== 0 ? 'true' : undefined}
               >
-                <Image
-                  src={service.image}
-                  alt={service.alt}
-                  widths={[420, 680, 1024]}
-                  sizes="(max-width: 1023px) 92vw, 38vw"
-                  format="webp"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  draggable="false"
-                />
+                {service.photo ? (
+                  <Image
+                    src={service.photo.src}
+                    alt={service.photo.alt}
+                    widths={[420, 680, 1024]}
+                    sizes="(max-width: 1023px) 92vw, 38vw"
+                    format="webp"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    draggable="false"
+                  />
+                ) : (
+                  <div class="service-media-symbol" aria-hidden="true"><service.icon strokeWidth={1.25} /></div>
+                )}
               </div>
             ))}
           </div>
@@ -148,7 +134,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                 <legend class="sr-only">Servicios</legend>
                 <div class="contact-service-options">
                   {services.map((service) => {
-                    const Icon = serviceIcons[service.id];
+                    const Icon = service.icon;
                     return (
                       <label class="contact-service-option">
                         <input

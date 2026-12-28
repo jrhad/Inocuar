@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/outfit';
-import '@fontsource-variable/dm-sans';
 import '../styles/global.css';
 import '../styles/editorial.css';
 import Header from '../components/Header.astro';
@@ -21,11 +19,13 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#101010" />
+    <meta name="theme-color" content="#0d0d0d" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/images/inocuar-logo.png" type="image/png" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="INOCUAR" />
+    <link rel="icon" href="/images/inocuar-favicon.png" sizes="128x128" type="image/png" />
     <title>{title}</title>
   </head>
   <body>

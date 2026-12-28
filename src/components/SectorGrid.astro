@@ -1,35 +1,34 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowUpRight } from '@lucide/astro';
-import meat from '../assets/meat-processing.png';
-import beverages from '../assets/beverage-line.png';
-import restaurants from '../assets/industrial-kitchen.png';
+import { ArrowUpRight, Store } from '@lucide/astro';
+import plant from '../assets/food-plant.png';
 import hospitality from '../assets/hospitality-kitchen.png';
 import transport from '../assets/refrigerated-transport.png';
-import health from '../assets/quality-control.png';
 
 const sectors = [
-  { title: 'Industria cárnica', detail: 'Plantas de producción, cuartos fríos y drenajes.', image: meat, alt: 'Interior de una planta cárnica con equipos de acero.' },
-  { title: 'Bebidas', detail: 'Producción, tanques de agua y control de higiene.', image: beverages, alt: 'Línea industrial de embotellado de bebidas.' },
-  { title: 'Restaurantes', detail: 'Cocinas, extracción y trampas de grasa.', image: restaurants, alt: 'Cocina profesional con equipos de acero inoxidable.' },
-  { title: 'Hotelería', detail: 'Cocinas, cuartos fríos y tanques de agua.', image: hospitality, alt: 'Instalaciones de preparación de alimentos en hotelería.' },
-  { title: 'Transporte de alimentos', detail: 'Vehículos refrigerados y condiciones de higiene de la carga.', image: transport, alt: 'Vehículo refrigerado en un muelle de distribución.' },
-  { title: 'Salud', detail: 'Control de higiene, limpieza y desinfección.', image: health, alt: 'Verificación técnica de la higiene de una superficie.' },
+  { title: 'Industria de alimentos', detail: 'Plantas de procesamiento, cámaras frías y áreas de producción.', image: plant, alt: 'Instalaciones de acero inoxidable en una planta de alimentos.' },
+  { title: 'Retail', detail: 'Áreas de preparación, exhibición y almacenamiento de alimentos.' },
+  { title: 'HORECA', detail: 'Cocinas, sistemas de extracción y equipos de hoteles, restaurantes y cafeterías.', image: hospitality, alt: 'Instalaciones de una cocina profesional.' },
+  { title: 'Transporte de alimentos', detail: 'Vehículos, furgones y compartimentos de carga refrigerados.', image: transport, alt: 'Vehículo refrigerado en un muelle de distribución.' },
 ];
 ---
 
 <section class="sectors-section dark-section" id="sectores" aria-labelledby="sectors-title">
   <div class="shell">
     <div class="sector-heading grid grid-cols-1 gap-6 lg:grid-cols-12" data-reveal>
-      <h2 class="section-title lg:col-span-8" id="sectors-title" data-reveal-item>Distintos sectores. <span>Un mismo cuidado.</span></h2>
-      <p class="section-description lg:col-span-4" data-reveal-item>Las exigencias de cada instalación cambian. La gestión de la higiene forma parte de todas ellas.</p>
+      <h2 class="section-title lg:col-span-8" id="sectors-title" data-reveal-item>Sectores que <span>atendemos.</span></h2>
+      <p class="section-description lg:col-span-4" data-reveal-item>Saneamiento en las instalaciones donde se procesan, preparan, almacenan y transportan alimentos.</p>
     </div>
 
     <div class="sector-bento">
       {sectors.map((sector, index) => (
         <article class:list={['sector-tile', `sector-tile-${index + 1}`]} data-reveal>
           <div class="sector-tile-photo" data-reveal-media>
-            <Image src={sector.image} alt={sector.alt} widths={[420, 768, 1200]} sizes="(max-width: 767px) 92vw, 47vw" format="webp" />
+            {sector.image ? (
+              <Image src={sector.image} alt={sector.alt} widths={[420, 768, 1200]} sizes="(max-width: 767px) 92vw, 47vw" format="webp" />
+            ) : (
+              <div class="service-media-symbol" aria-hidden="true"><Store strokeWidth={1.25} /></div>
+            )}
           </div>
           <div class="sector-tile-copy">
             <h3>{sector.title}</h3>

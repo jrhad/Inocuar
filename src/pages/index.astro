@@ -6,13 +6,14 @@ import ContactChannels from '../components/ContactChannels.astro';
 import ServicesGallery from '../components/ServicesGallery.astro';
 import SectorGrid from '../components/SectorGrid.astro';
 import InterventionProcess from '../components/InterventionProcess.astro';
+import { services } from '../data/services';
 import heroImage from '../assets/sanitation-hero.png';
 import plantImage from '../assets/food-plant.png';
 ---
 
 <BaseLayout
-  title="Inocuar | Limpieza y desinfección de plantas de alimentos"
-  description="Inocuar Limpieza y Desinfección Total. Ocho líneas de servicio especializado en gestión facility para la industria alimentaria, desde 2019."
+  title="INOCUAR | Limpieza y desinfección para la industria alimentaria"
+  description="Limpieza y desinfección para la industria de alimentos, retail, HORECA y transporte. Consulta el catálogo de INOCUAR y solicita una cotización."
 >
   <section class="hero cinematic-hero dark-section" aria-labelledby="hero-title" data-cinematic-hero>
     <div class="shell cinematic-stage" data-cinematic-stage>
@@ -22,20 +23,20 @@ import plantImage from '../assets/food-plant.png';
           <div class="hero-image-frame" data-intro-media>
             <Image src={heroImage} alt="Operario con equipo de protección limpiando maquinaria de acero inoxidable en una planta de alimentos" widths={[480, 768, 1200, 1536]} sizes="92vw" format="webp" loading="eager" fetchpriority="high" class="hero-image" />
             <div class="cinematic-scrim" aria-hidden="true"></div>
-            <div class="hero-image-caption" data-intro-caption><span>Gestión facility</span><Factory size={22} strokeWidth={1.5} aria-hidden="true" /></div>
+            <div class="hero-image-caption" data-intro-caption><span>Saneamiento industrial</span><Factory size={22} strokeWidth={1.5} aria-hidden="true" /></div>
           </div>
         </div>
         <span class="image-tab" aria-hidden="true"></span>
       </div>
 
       <div class="hero-content cinematic-copy">
-        <h1 id="hero-title" class="hero-title"><span class="headline-line"><span data-intro-line>Limpieza que</span></span> <span class="headline-line headline-accent"><span data-intro-line>protege.</span></span></h1>
-        <p class="hero-description" data-intro>Expertos en gestión de limpieza y desinfección de <strong>plantas de alimentos.</strong></p>
+        <p class="brand-label hero-eyebrow" data-intro>Limpieza y desinfección total</p>
+        <h1 id="hero-title" class="hero-title"><span class="headline-line"><span data-intro-line>Precisión que</span></span> <span class="headline-line headline-accent"><span data-intro-line>protege.</span></span></h1>
+        <p class="hero-description" data-intro>Saneamiento especializado para <strong>la industria alimentaria, retail, HORECA y transporte de alimentos.</strong></p>
         <div class="hero-actions flex flex-wrap items-center gap-3" data-intro>
-          <a href="#contacto" class="button button-orange">Hablemos de tu planta <ArrowUpRight size={21} aria-hidden="true" /></a>
-          <a href="#servicios" class="button button-outline">Conoce nuestros servicios <ArrowDown size={19} aria-hidden="true" /></a>
+          <a href="/contacto/#canales" class="button button-orange">Solicitar cotización <ArrowUpRight size={21} aria-hidden="true" /></a>
+          <a href="#servicios" class="button button-outline">Ver catálogo <ArrowDown size={19} aria-hidden="true" /></a>
         </div>
-        <div class="hero-note" data-intro><span class="status-dot" aria-hidden="true"></span> Evolucionando desde 2019.</div>
       </div>
 
       <a href="#servicios" aria-label="Desplazarse a servicios" class="scroll-link cinematic-scroll"><ArrowDown size={23} strokeWidth={1.6} aria-hidden="true" /></a>
@@ -49,9 +50,9 @@ import plantImage from '../assets/food-plant.png';
         <p data-reveal-item>Una forma de cuidar lo que alimenta.</p>
       </div>
       <div class="manifesto-stats grid grid-cols-1 md:grid-cols-3" data-reveal>
-        <div class="manifesto-stat" data-reveal-item><strong>8</strong><span>Líneas de servicio especializado</span></div>
-        <div class="manifesto-stat" data-reveal-item><strong>6</strong><span>Sectores que atendemos</span></div>
-        <div class="manifesto-stat" data-reveal-item><strong>2019</strong><span>El comienzo de nuestra evolución</span></div>
+        <div class="manifesto-stat" data-reveal-item><strong>{services.length}</strong><span>Servicios especializados</span></div>
+        <div class="manifesto-stat" data-reveal-item><strong>4</strong><span>Sectores que atendemos</span></div>
+        <div class="manifesto-stat" data-reveal-item><strong>2019</strong><span>Año de inicio</span></div>
       </div>
     </div>
   </section>
@@ -83,12 +84,12 @@ import plantImage from '../assets/food-plant.png';
     </div>
   </section>
 
-  <section class="home-contact orange-section contact-finale" id="contacto" aria-labelledby="contact-title">
+  <section class="home-contact dark-section contact-finale" id="contacto" aria-labelledby="contact-title">
     <div class="shell contact-finale-inner">
       <div class="contact-intro" data-reveal>
           <h2 id="contact-title" class="contact-finale-title" data-reveal-item>Hablemos de <span>tu operación.</span></h2>
           <p data-reveal-item>Cuéntanos qué necesita tu planta. Podemos comenzar a definir el servicio adecuado para tu operación.</p>
-          <a href="/contacto/" class="button button-dark" data-reveal-item>Solicitar información <ArrowUpRight size={21} aria-hidden="true" /></a>
+          <a href="/contacto/#canales" class="button button-orange" data-reveal-item>Solicitar cotización <ArrowUpRight size={21} aria-hidden="true" /></a>
       </div>
       <ContactChannels variant="hero" />
     </div>

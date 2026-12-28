@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { ArrowUp, ArrowUpRight, ClipboardList, MapPin } from '@lucide/astro';
 import SocialIcon from './SocialIcon.astro';
-import logo from '../assets/inocuar-logo-transparente.png';
+import logo from '../assets/brand/inocuar-master.png';
 
 const year = new Date().getFullYear();
 const street = 'Carrera 46 #38-62';
@@ -14,7 +14,7 @@ const fullMapUrl = `https://www.google.com/maps/search/?api=1&query=${mapDestina
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`;
 const links = [
   { href: '/', label: 'Inicio' },
-  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#servicios', label: 'Catálogo' },
   { href: '/#sectores', label: 'Sectores' },
   { href: '/#proceso', label: 'Proceso' },
   { href: '/#nosotros', label: 'Nosotros' },
@@ -29,7 +29,7 @@ const links = [
         <a class="brand-link" href="/" aria-label="Inocuar — Inicio">
           <Image src={logo} alt="Inocuar" width={165} densities={[1, 2]} format="webp" />
         </a>
-        <p>Expertos en gestión de limpieza y desinfección de plantas de alimentos.</p>
+        <p>Limpieza y desinfección especializada para la industria alimentaria.</p>
       </div>
       <nav class="footer-nav" aria-labelledby="footer-nav-title" data-reveal-item>
         <h2 id="footer-nav-title" class="footer-heading">

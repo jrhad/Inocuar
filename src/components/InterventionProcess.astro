@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { ClipboardList, FileText, ScanSearch, ShieldCheck, CheckCircle2 } from '@lucide/astro';
 import detail from '../assets/sanitation-detail.png';
+import seal from '../assets/brand/inocuar-verificacion.png';
 
 const steps = [
   { title: 'Diagnóstico en sitio', detail: 'Conocemos la instalación, identificamos áreas y definimos el alcance de la intervención.', icon: ScanSearch },
@@ -38,8 +39,16 @@ const steps = [
 
     <div class="report-feature" data-reveal>
       <div class="report-copy" data-reveal-item>
-        <h3>La higiene deja evidencia.</h3>
-        <p>El reporte digital permite consultar el alcance y las observaciones de la intervención junto con su registro visual.</p>
+        <h3>Verificación interna del servicio.</h3>
+        <p>Documentamos el alcance, las observaciones y el registro fotográfico de la intervención en un reporte digital.</p>
+        <div class="report-verification">
+          <Image src={seal} alt="Sello de verificación interna de INOCUAR" width={105} densities={[1, 2]} format="webp" />
+          <ul>
+            <li>Personal certificado y coordinador para trabajo seguro en alturas.</li>
+            <li>Personal capacitado para intervenir espacios confinados.</li>
+            <li>Operadores certificados en plataformas de tijera y brazo eléctrico.</li>
+          </ul>
+        </div>
       </div>
       <div class="report-preview" data-reveal-item aria-label="Ejemplo ilustrativo de la estructura de un reporte">
         <div class="report-preview-heading">

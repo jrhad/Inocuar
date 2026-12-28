@@ -1,12 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { ArrowUpRight, Menu, X } from '@lucide/astro';
-import logo from '../assets/inocuar-logo-transparente.png';
+import logo from '../assets/brand/inocuar-master.png';
 
-const onHome = Astro.url.pathname === '/';
 const links = [
   { label: 'Inicio', href: '/', section: 'inicio' },
-  { label: 'Servicios', href: '/#servicios', section: 'servicios' },
+  { label: 'Catálogo', href: '/#servicios', section: 'servicios' },
   { label: 'Sectores', href: '/#sectores', section: 'sectores' },
   { label: 'Proceso', href: '/#proceso', section: 'proceso' },
   { label: 'Nosotros', href: '/#nosotros', section: 'nosotros' },
@@ -29,8 +28,8 @@ const links = [
       <span class="nav-marker" aria-hidden="true"><span class="nav-drop"></span></span>
     </nav>
 
-    <a class="button button-orange header-cta hidden lg:inline-flex" href={onHome ? '#contacto' : '/contacto/#canales'}>
-      Hablemos <ArrowUpRight size={18} aria-hidden="true" />
+    <a class="button button-orange header-cta hidden lg:inline-flex" href="/contacto/#canales">
+      Cotizar <ArrowUpRight size={18} aria-hidden="true" />
     </a>
 
     <button type="button" class="menu-toggle lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
