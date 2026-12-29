@@ -99,10 +99,18 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
             <ol class="quote-steps" aria-label="Pasos de la cotización">
               {steps.map(({ label, icon: Icon }, index) => (
                 <li data-quote-marker aria-current={index === 0 ? 'step' : undefined}>
-                  <span class="quote-step-icon" aria-hidden="true">
-                    <Icon size={17} strokeWidth={1.8} />
-                  </span>
-                  <span>{label}</span>
+                  <button
+                    type="button"
+                    class="quote-step-link"
+                    data-step-link={index}
+                    aria-label={`Volver al paso ${label}`}
+                    disabled
+                  >
+                    <span class="quote-step-icon" aria-hidden="true">
+                      <Icon size={17} strokeWidth={1.8} />
+                    </span>
+                    <span>{label}</span>
+                  </button>
                 </li>
               ))}
             </ol>
@@ -110,157 +118,163 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
               <span data-quote-progress></span>
             </div>
 
-            <section class="quote-step" data-quote-step aria-labelledby="quote-services">
-              <div class="quote-services-heading">
-                <h3 id="quote-services" tabindex="-1">
-                  ¿Qué servicios te interesan?
-                </h3>
-                <button
-                  class="quote-clear"
-                  type="button"
-                  aria-label="Limpiar selección"
-                  title="Limpiar selección"
-                  data-clear-services
-                  disabled
+            <div class="quote-stage" data-quote-stage>
+              <section class="quote-step" data-quote-step aria-labelledby="quote-services">
+                <div class="quote-services-heading">
+                  <h3 id="quote-services" tabindex="-1">
+                    ¿Qué servicios te interesan?
+                  </h3>
+                  <button
+                    class="quote-clear"
+                    type="button"
+                    aria-label="Limpiar selección"
+                    title="Limpiar selección"
+                    data-clear-services
+                    disabled
+                  >
+                    <Broom size={21} strokeWidth={1.8} aria-hidden="true" />
+                  </button>
+                  <p id="contact-service-help">
+                    Elige uno o varios servicios. También puedes hacer una consulta general.
+                  </p>
+                </div>
+                <fieldset
+                  class="contact-interest"
+                  data-contact-service
+                  aria-describedby="contact-service-help"
                 >
-                  <Broom size={21} strokeWidth={1.8} aria-hidden="true" />
-                </button>
-                <p id="contact-service-help">
-                  Elige uno o varios servicios. También puedes hacer una consulta general.
-                </p>
-              </div>
-              <fieldset
-                class="contact-interest"
-                data-contact-service
-                aria-describedby="contact-service-help"
+                  <legend class="sr-only">Servicios</legend>
+                  <div class="contact-service-options">
+                    {services.map((service) => {
+                      const Icon = service.icon;
+                      return (
+                        <label class="contact-service-option">
+                          <input
+                            type="checkbox"
+                            name="contact-service"
+                            value={service.id}
+                            data-service-title={service.title}
+                          />
+                          <span class="contact-service-visual" aria-hidden="true">
+                            <span class="contact-service-glyph">
+                              <Icon size={22} strokeWidth={1.75} />
+                            </span>
+                            <span class="contact-service-drop">
+                              <Droplet size={13} fill="currentColor" />
+                            </span>
+                            <span class="contact-service-spark">
+                              <Sparkles size={16} />
+                            </span>
+                          </span>
+                          <span>{service.title}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <div class="contact-service-summary">
+                    <span role="status" data-selection-summary>
+                      Consulta general
+                    </span>
+                  </div>
+                </fieldset>
+              </section>
+
+              <section
+                class="quote-step"
+                data-quote-step
+                aria-labelledby="quote-installation"
+                hidden
               >
-                <legend class="sr-only">Servicios</legend>
-                <div class="contact-service-options">
-                  {services.map((service) => {
-                    const Icon = service.icon;
-                    return (
-                      <label class="contact-service-option">
-                        <input
-                          type="checkbox"
-                          name="contact-service"
-                          value={service.id}
-                          data-service-title={service.title}
-                        />
-                        <span class="contact-service-visual" aria-hidden="true">
-                          <span class="contact-service-glyph">
-                            <Icon size={22} strokeWidth={1.75} />
-                          </span>
-                          <span class="contact-service-drop">
-                            <Droplet size={13} fill="currentColor" />
-                          </span>
-                          <span class="contact-service-spark">
-                            <Sparkles size={16} />
-                          </span>
-                        </span>
-                        <span>{service.title}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-                <div class="contact-service-summary">
-                  <span role="status" data-selection-summary>
-                    Consulta general
-                  </span>
-                </div>
-              </fieldset>
-            </section>
-
-            <section class="quote-step" data-quote-step aria-labelledby="quote-installation" hidden>
-              <h3 id="quote-installation" tabindex="-1">
-                Cuéntanos de tu instalación
-              </h3>
-              <p class="quote-helper">
-                Con estos datos podemos orientar la cotización a tu operación.
-              </p>
-              <fieldset class="quote-choice-group">
-                <legend>Frecuencia</legend>
-                <div class="quote-choices">
-                  {frequencies.map((frequency) => (
-                    <label class="quote-choice">
-                      <input
-                        type="radio"
-                        name="frequency"
-                        value={frequency}
-                        checked={frequency === 'Por definir'}
-                      />
-                      <span>{frequency}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <div class="quote-fields">
-                <label>
-                  Ciudad
-                  <select name="city" autocomplete="address-level2" required>
-                    <option value="" disabled selected>
-                      Selecciona una ciudad
-                    </option>
-                    <option value="Medellín">Medellín</option>
-                    <option value="Bogotá">Bogotá</option>
-                  </select>
-                </label>
-                <label>
-                  Cámaras o áreas <small>Opcional</small>
-                  <input name="areas" placeholder="Ej. 3 cámaras de frío" maxlength="120" />
-                </label>
-                <label>
-                  Próxima auditoría <small>Opcional</small>
-                  <input type="date" name="audit" />
-                </label>
-              </div>
-            </section>
-
-            <section class="quote-step" data-quote-step aria-labelledby="quote-details" hidden>
-              <h3 id="quote-details" tabindex="-1">
-                ¿A quién le respondemos?
-              </h3>
-              <p class="quote-helper">
-                Agrega tus datos para que el equipo pueda identificar tu solicitud.
-              </p>
-              <div class="quote-fields">
-                <label>
-                  Nombre completo
-                  <input name="name" autocomplete="name" maxlength="100" required />
-                </label>
-                <label>
-                  Empresa
-                  <input name="company" autocomplete="organization" maxlength="100" required />
-                </label>
-                <label>
-                  Cargo <small>Opcional</small>
-                  <input name="role" autocomplete="organization-title" maxlength="100" />
-                </label>
-                <label>
-                  WhatsApp <small>Opcional</small>
-                  <input type="tel" name="phone" autocomplete="tel" maxlength="30" />
-                </label>
-                <label>
-                  Correo <small>Opcional</small>
-                  <input type="email" name="email" autocomplete="email" maxlength="120" />
-                </label>
-              </div>
-            </section>
-
-            <section class="quote-step" data-quote-step aria-labelledby="quote-review" hidden>
-              <h3 id="quote-review" tabindex="-1">
-                Revisa tu solicitud
-              </h3>
-              <p class="quote-helper">
-                Al abrir WhatsApp, podrás editar el mensaje y enviarlo desde tu cuenta.
-              </p>
-              <div class="quote-preview">
-                <p>
-                  <SocialIcon name="whatsapp" size={18} /> Mensaje para Inocuar
+                <h3 id="quote-installation" tabindex="-1">
+                  Cuéntanos de tu instalación
+                </h3>
+                <p class="quote-helper">
+                  Con estos datos podemos orientar la cotización a tu operación.
                 </p>
-                <p data-quote-preview></p>
-              </div>
-            </section>
+                <fieldset class="quote-choice-group">
+                  <legend>Frecuencia</legend>
+                  <div class="quote-choices">
+                    {frequencies.map((frequency) => (
+                      <label class="quote-choice">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value={frequency}
+                          checked={frequency === 'Por definir'}
+                        />
+                        <span>{frequency}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <div class="quote-fields">
+                  <label>
+                    Ciudad
+                    <select name="city" autocomplete="address-level2" required>
+                      <option value="" disabled selected>
+                        Selecciona una ciudad
+                      </option>
+                      <option value="Medellín">Medellín</option>
+                      <option value="Bogotá">Bogotá</option>
+                    </select>
+                  </label>
+                  <label>
+                    Cámaras o áreas <small>Opcional</small>
+                    <input name="areas" placeholder="Ej. 3 cámaras de frío" maxlength="120" />
+                  </label>
+                  <label>
+                    Próxima auditoría <small>Opcional</small>
+                    <input type="date" name="audit" />
+                  </label>
+                </div>
+              </section>
 
+              <section class="quote-step" data-quote-step aria-labelledby="quote-details" hidden>
+                <h3 id="quote-details" tabindex="-1">
+                  ¿A quién le respondemos?
+                </h3>
+                <p class="quote-helper">
+                  Agrega tus datos para que el equipo pueda identificar tu solicitud.
+                </p>
+                <div class="quote-fields">
+                  <label>
+                    Nombre completo
+                    <input name="name" autocomplete="name" maxlength="100" required />
+                  </label>
+                  <label>
+                    Empresa
+                    <input name="company" autocomplete="organization" maxlength="100" required />
+                  </label>
+                  <label>
+                    Cargo <small>Opcional</small>
+                    <input name="role" autocomplete="organization-title" maxlength="100" />
+                  </label>
+                  <label>
+                    WhatsApp <small>Opcional</small>
+                    <input type="tel" name="phone" autocomplete="tel" maxlength="30" />
+                  </label>
+                  <label>
+                    Correo <small>Opcional</small>
+                    <input type="email" name="email" autocomplete="email" maxlength="120" />
+                  </label>
+                </div>
+              </section>
+
+              <section class="quote-step" data-quote-step aria-labelledby="quote-review" hidden>
+                <h3 id="quote-review" tabindex="-1">
+                  Revisa tu solicitud
+                </h3>
+                <p class="quote-helper">
+                  Al abrir WhatsApp, podrás editar el mensaje y enviarlo desde tu cuenta.
+                </p>
+                <div class="quote-preview">
+                  <p>
+                    <SocialIcon name="whatsapp" size={18} /> Mensaje para Inocuar
+                  </p>
+                  <p data-quote-preview></p>
+                </div>
+              </section>
+            </div>
             <div class="quote-actions">
               <button class="button button-outline" type="button" data-quote-back hidden>
                 <ArrowLeft size={17} aria-hidden="true" /> Atrás
@@ -283,8 +297,6 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
               </span>
             </div>
           </form>
-          <h2 class="contact-channel-heading">Contacto directo</h2>
-          <ContactChannels />
         </div>
       </div>
     </div>
@@ -396,6 +408,10 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
     const serviceNames = new Intl.ListFormat('es', { type: 'conjunction' });
     let step = 0;
     let transition: Animation | undefined;
+    let panelTransition: Animation | undefined;
+    let moving = false;
+    const stage = form.querySelector<HTMLElement>('[data-quote-stage]')!;
+    const stepLinks = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-step-link]'));
 
     for (const input of inputs) {
       if (requested.includes(input.value)) input.checked = true;
@@ -464,8 +480,28 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
       }
     };
 
-    const showStep = (target: number) => {
+    const showStep = async (target: number) => {
+      if (moving || target === step || target < 0 || target >= panels.length) return;
+      moving = true;
+      next.disabled = true;
+      back.disabled = true;
+      stepLinks.forEach((button) => {
+        button.disabled = true;
+      });
+      const outgoing = panels[step];
+      const startHeight = stage.getBoundingClientRect().height;
       const direction = target > step ? 1 : -1;
+      if (!motionPreference.matches) {
+        panelTransition = outgoing.animate(
+          [
+            { opacity: 1, transform: 'translateX(0)' },
+            { opacity: 0, transform: `translateX(${-direction * 10}px)` },
+          ],
+          { duration: 160, easing: 'ease-in', fill: 'forwards' },
+        );
+        await panelTransition.finished.catch(() => {});
+      }
+      panelTransition?.cancel();
       step = target;
       const isReview = step === panels.length - 1;
       if (isReview) prepareMessage();
@@ -499,18 +535,45 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
         });
       }
       if (!motionPreference.matches) {
-        transition = panel.animate(
+        const endHeight = panel.getBoundingClientRect().height;
+        stage.style.overflow = 'clip';
+        transition = stage.animate([{ height: `${startHeight}px` }, { height: `${endHeight}px` }], {
+          duration: 460,
+          easing: 'cubic-bezier(.22, 1, .36, 1)',
+          fill: 'both',
+        });
+        panelTransition = panel.animate(
           [
-            { opacity: 0.4, transform: `translateX(${direction * 12}px)` },
+            { opacity: 0, transform: `translateX(${direction * 14}px)` },
             { opacity: 1, transform: 'translateX(0)' },
           ],
-          { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+          { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' },
         );
+        await Promise.all([
+          transition.finished.catch(() => {}),
+          panelTransition.finished.catch(() => {}),
+        ]);
+        transition.cancel();
+        panelTransition.cancel();
+        stage.style.overflow = '';
       }
+      moving = false;
+      next.disabled = false;
+      back.disabled = false;
+      stepLinks.forEach((button, index) => {
+        button.disabled = index >= step;
+      });
     };
+
+    stepLinks.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        if (index < step) void showStep(index);
+      });
+    });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (moving) return;
       if (step === panels.length - 1) return;
       for (const input of panels[step].querySelectorAll<HTMLInputElement | HTMLSelectElement>(
         'input, select',
@@ -520,14 +583,19 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
         }
         if (!input.reportValidity()) return;
       }
-      showStep(step + 1);
+      void showStep(step + 1);
     });
     form.addEventListener('input', (event) => {
       if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
     });
-    back.addEventListener('click', () => showStep(step - 1));
+    back.addEventListener('click', () => {
+      void showStep(step - 1);
+    });
     motionPreference.addEventListener('change', (event) => {
-      if (event.matches) transition?.cancel();
+      if (event.matches) {
+        transition?.finish();
+        panelTransition?.finish();
+      }
     });
 
     selector.addEventListener('change', (event) => {
