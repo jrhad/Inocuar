@@ -12,7 +12,9 @@ const indexable = environment.SITE_NOINDEX !== 'true' && environment.VERCEL_ENV 
 
 export default defineConfig({
   site: site.href,
-  trailingSlash: 'always',
+  // Accept either URL form locally; canonical and Vercel normalize production URLs.
+  trailingSlash: 'ignore',
+  build: { format: 'directory' },
   integrations: [sitemap({ filter: () => indexable })],
   devToolbar: {
     enabled: false,

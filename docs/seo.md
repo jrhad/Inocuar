@@ -145,3 +145,12 @@ reputación, enlaces y mantenimiento de la propiedad de Google.
 - [Nombre del sitio](https://developers.google.com/search/docs/appearance/site-names)
 - [SEO de imágenes](https://developers.google.com/search/docs/appearance/google-images)
 - [Integración oficial sitemap de Astro](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
+
+## Rutas inexistentes y barra final
+
+Astro acepta URLs con y sin barra final en desarrollo y preview mediante
+`trailingSlash: 'ignore'`. Esto permite que ambas formas de una ruta inexistente
+muestren la página 404 de INOCUAR en lugar del diagnóstico interno de Astro.
+Las URLs canónicas y el sitemap conservan la barra final; `vercel.json` mantiene
+la normalización de producción. Se verificaron rutas inexistentes con barra,
+sin barra y con extensión `.html`, conservando estado HTTP 404 y `noindex`.

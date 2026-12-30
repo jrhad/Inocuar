@@ -178,12 +178,19 @@ test('all local links, images and brand assets resolve without missing resources
   expect([image.width, image.height, image.format]).toEqual([1200, 630, 'jpeg']);
 });
 
-test('missing pages return 404 and are not canonicalized or indexed', async ({ page }) => {
-  const response = await page.goto('/una-pagina-que-no-existe/');
-  expect(response?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+test('missing pages with or without a trailing slash use the branded 404', async ({ page }) => {
+  for (const route of [
+    '/una-pagina-que-no-existe',
+    '/una-pagina-que-no-existe/',
+    '/archivo-inexistente.html',
+  ]) {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('h1')).toHaveText('Esta página no está disponible.');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('Your site is configured');
+  }
 });
 
 test('mobile layout and titles keep their content without horizontal overflow', async ({
