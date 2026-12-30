@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada | INOCUAR"
+  description="La página que buscas no está disponible. Consulta los servicios de INOCUAR o solicita una cotización de limpieza y desinfección."
+  noindex
+>
+  <section class="not-found dark-section">
+    <div class="shell">
+      <p class="not-found-code">404</p>
+      <h1>Esta página no está disponible.</h1>
+      <p>Encuentra el servicio que necesitas o cuéntanos sobre tu instalación.</p>
+      <div class="not-found-actions">
+        <a class="button button-orange" href="/#servicios">
+          Ver servicios
+        </a>
+        <a class="button button-outline" href="/contacto/">
+          Solicitar cotización
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .not-found-code {
+    color: var(--orange);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .not-found h1 {
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .not-found h1 + p {
+    margin-top: 1.5rem;
+    color: #c8c8c8;
+    max-width: 48ch;
+    line-height: 1.6;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+</style>

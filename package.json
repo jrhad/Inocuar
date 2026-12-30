@@ -6,13 +6,24 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:seo": "playwright test",
+    "prepare:seo-assets": "node scripts/prepare-seo-assets.mjs",
+    "test:preview": "node scripts/verify-preview.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@lucide/astro": "^1.96.0",
     "@tailwindcss/vite": "^4.1.18",
     "animejs": "^5.1.0",
     "astro": "^7.5.3",
     "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
   }
 }

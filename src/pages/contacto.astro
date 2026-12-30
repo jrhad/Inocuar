@@ -13,7 +13,7 @@ import {
 } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import ContactChannels from '../components/ContactChannels.astro';
+import { business } from '../data/business';
 import { services } from '../data/services';
 
 const steps = [
@@ -22,20 +22,12 @@ const steps = [
   { label: 'Tus datos', icon: IdCard },
   { label: 'Revisión', icon: ClipboardCheck },
 ];
-const installations = [
-  'Planta de producción',
-  'Cocina industrial',
-  'Cámara de refrigeración o congelación',
-  'Establecimiento de retail',
-  'Flota de transporte de alimentos',
-  'Otra',
-];
 const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
 ---
 
 <BaseLayout
-  title="Cotiza tu servicio | INOCUAR"
-  description="Solicita una cotización de limpieza y desinfección para plantas de alimentos, retail, HORECA y transporte de alimentos."
+  title="Cotiza limpieza y desinfección industrial | INOCUAR"
+  description="Solicita tu cotización de limpieza y desinfección en Medellín o Bogotá. Selecciona servicios, comparte los datos de tu instalación y contacta a INOCUAR."
 >
   <section class="contact-page dark-section" aria-labelledby="contact-page-title">
     <div class="shell">
@@ -50,8 +42,8 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
             </span>
           </h1>
           <p data-intro>
-            Selecciona los servicios que necesita tu instalación y prepara tu solicitud de
-            cotización.
+            Cotiza limpieza y desinfección para tu instalación en Medellín o Bogotá. Selecciona los
+            servicios que necesitas y prepara tu solicitud.
           </p>
         </div>
         <section
@@ -81,7 +73,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                   />
                 ) : (
                   <div class="service-media-symbol" aria-hidden="true">
-                    <service.icon strokeWidth={1.25} />
+                    <service.icon stroke-width={1.25} />
                   </div>
                 )}
               </div>
@@ -92,7 +84,20 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
           </div>
         </section>
         <div class="contact-page-panel">
-          <form class="quote-form" data-quote-form novalidate hidden aria-labelledby="quote-title">
+          <noscript>
+            <p class="quote-helper">
+              Puedes solicitar tu cotización directamente por WhatsApp en los canales de contacto de
+              esta página. El formulario por pasos requiere JavaScript.
+            </p>
+          </noscript>
+          <form
+            class="quote-form"
+            data-quote-form
+            data-whatsapp-url={business.phone ? `https://wa.me/${business.phone}` : undefined}
+            novalidate
+            hidden
+            aria-labelledby="quote-title"
+          >
             <h2 class="quote-title" id="quote-title">
               Cotiza en <span>un minuto.</span>
             </h2>
@@ -107,7 +112,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                     disabled
                   >
                     <span class="quote-step-icon" aria-hidden="true">
-                      <Icon size={17} strokeWidth={1.8} />
+                      <Icon size={17} stroke-width={1.8} />
                     </span>
                     <span>{label}</span>
                   </button>
@@ -132,7 +137,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                     data-clear-services
                     disabled
                   >
-                    <Broom size={21} strokeWidth={1.8} aria-hidden="true" />
+                    <Broom size={21} stroke-width={1.8} aria-hidden="true" />
                   </button>
                   <p id="contact-service-help">
                     Elige uno o varios servicios. También puedes hacer una consulta general.
@@ -157,7 +162,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
                           />
                           <span class="contact-service-visual" aria-hidden="true">
                             <span class="contact-service-glyph">
-                              <Icon size={22} strokeWidth={1.75} />
+                              <Icon size={22} stroke-width={1.75} />
                             </span>
                             <span class="contact-service-drop">
                               <Droplet size={13} fill="currentColor" />
@@ -404,7 +409,7 @@ const frequencies = ['Una sola vez', 'Mensual', 'Trimestral', 'Por definir'];
       selector.querySelectorAll<HTMLInputElement>('input[name="contact-service"]'),
     );
     const requested = new URLSearchParams(window.location.search).getAll('servicio');
-    const generalHref = whatsapp?.href;
+    const generalHref = form.dataset.whatsappUrl;
     const serviceNames = new Intl.ListFormat('es', { type: 'conjunction' });
     let step = 0;
     let transition: Animation | undefined;

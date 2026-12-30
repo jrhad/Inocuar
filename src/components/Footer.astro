@@ -1,16 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import { ArrowUp, ArrowUpRight, ClipboardList, MapPin } from '@lucide/astro';
+import { business, mapDestination, mapSearchUrl } from '../data/business';
 import SocialIcon from './SocialIcon.astro';
 import logo from '../assets/brand/inocuar-master.png';
 
 const year = new Date().getFullYear();
-const street = 'Carrera 46 #38-62';
-const building = 'Edificio Urubamba';
-const city = 'Medellín, Colombia';
-const mapDestination = encodeURIComponent(`${building}, ${street}, ${city}`);
+const { street, building } = business.address;
+const city = `${business.address.city}, Colombia`;
 const mapUrl = `https://maps.google.com/maps?q=${mapDestination}&z=17&hl=es&output=embed`;
-const fullMapUrl = `https://www.google.com/maps/search/?api=1&query=${mapDestination}`;
+const fullMapUrl = mapSearchUrl;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`;
 const links = [
   { href: '/', label: 'Inicio' },
@@ -50,8 +49,21 @@ const links = [
           <span>Cotiza tu servicio</span>
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
+        {business.phone && (
+          <a
+            href={`https://wa.me/${business.phone}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-action"
+            aria-label={`WhatsApp de INOCUAR: ${business.phoneDisplay}`}
+          >
+            <SocialIcon name="whatsapp" size={19} />
+            <span>{business.phoneDisplay}</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
         <a
-          href="https://www.instagram.com/inocuarldtotal/"
+          href={business.instagram}
           target="_blank"
           rel="noopener noreferrer"
           class="footer-action"
@@ -60,12 +72,7 @@ const links = [
           <span>@inocuarldtotal</span>
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
-        <a
-          href="https://www.facebook.com/p/Inocuar-Limpieza-y-Desinfecci%C3%B3n-Total-61550852336353/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-action"
-        >
+        <a href={business.facebook} target="_blank" rel="noopener noreferrer" class="footer-action">
           <SocialIcon name="facebook" size={19} />
           <span>Facebook</span>
           <ArrowUpRight size={18} aria-hidden="true" />
@@ -80,13 +87,25 @@ const links = [
         <address>
           <strong>{building}, oficina 901</strong>
           <span>{street}, barrio San Diego</span>
-          <span>050012 {city}</span>
+          <span>
+            {business.address.postalCode} {city}
+          </span>
         </address>
         <div class="footer-location-actions">
-          <a href={fullMapUrl} target="_blank" rel="noopener noreferrer" class="footer-directions footer-full-map">
+          <a
+            href={fullMapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-directions footer-full-map"
+          >
             Ver mapa completo <ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <a href={directionsUrl} target="_blank" rel="noopener noreferrer" class="footer-directions">
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-directions"
+          >
             Cómo llegar <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>

@@ -9,7 +9,6 @@ const message = service
   : 'Hola, quiero solicitar un diagnóstico para mi empresa.';
 const href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 ---
-
 {validPhone && (
   <a
     class="floating-contact"

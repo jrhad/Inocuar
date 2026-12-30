@@ -3,6 +3,9 @@ import '../styles/global.css';
 import '../styles/editorial.css';
 import '../styles/contact-headlines.css';
 import '../styles/quote-navigation.css';
+import SEO from '../components/SEO.astro';
+import displayFont from '../assets/fonts/montserrat-latin.woff2?url';
+import bodyFont from '../assets/fonts/open-sans-latin.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
@@ -10,25 +13,23 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
     <meta name="theme-color" content="#0d0d0d" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_CO" />
-    <meta property="og:site_name" content="INOCUAR" />
-    <link rel="icon" href="/Marca/Logo_Master.png" sizes="256x256" type="image/png" />
-    <title>{title}</title>
+    <SEO title={title} description={description} noindex={noindex} />
+    <link rel="icon" href="/images/inocuar-brand-icon.png" sizes="256x256" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/inocuar-apple-touch-icon.png" sizes="180x180" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">

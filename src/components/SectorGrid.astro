@@ -6,18 +6,38 @@ import hospitality from '../assets/hospitality-kitchen.png';
 import transport from '../assets/refrigerated-transport.png';
 
 const sectors = [
-  { title: 'Industria de alimentos', detail: 'Plantas de procesamiento, cámaras frías y áreas de producción.', image: plant, alt: 'Instalaciones de acero inoxidable en una planta de alimentos.' },
+  {
+    title: 'Industria de alimentos',
+    detail: 'Plantas de procesamiento, cámaras frías y áreas de producción.',
+    image: plant,
+    alt: 'Instalaciones de acero inoxidable en una planta de alimentos.',
+  },
   { title: 'Retail', detail: 'Áreas de preparación, exhibición y almacenamiento de alimentos.' },
-  { title: 'HORECA', detail: 'Cocinas, sistemas de extracción y equipos de hoteles, restaurantes y cafeterías.', image: hospitality, alt: 'Instalaciones de una cocina profesional.' },
-  { title: 'Transporte de alimentos', detail: 'Vehículos, furgones y compartimentos de carga refrigerados.', image: transport, alt: 'Vehículo refrigerado en un muelle de distribución.' },
+  {
+    title: 'HORECA',
+    detail: 'Cocinas, sistemas de extracción y equipos de hoteles, restaurantes y cafeterías.',
+    image: hospitality,
+    alt: 'Instalaciones de una cocina profesional.',
+  },
+  {
+    title: 'Transporte de alimentos',
+    detail: 'Vehículos, furgones y compartimentos de carga refrigerados.',
+    image: transport,
+    alt: 'Vehículo refrigerado en un muelle de distribución.',
+  },
 ];
 ---
 
 <section class="sectors-section dark-section" id="sectores" aria-labelledby="sectors-title">
   <div class="shell">
     <div class="sector-heading grid grid-cols-1 gap-6 lg:grid-cols-12" data-reveal>
-      <h2 class="section-title lg:col-span-8" id="sectors-title" data-reveal-item>Sectores que <span>atendemos.</span></h2>
-      <p class="section-description lg:col-span-4" data-reveal-item>Saneamiento en las instalaciones donde se procesan, preparan, almacenan y transportan alimentos.</p>
+      <h2 class="section-title lg:col-span-8" id="sectors-title" data-reveal-item>
+        Sectores que <span>atendemos.</span>
+      </h2>
+      <p class="section-description lg:col-span-4" data-reveal-item>
+        Saneamiento en las instalaciones donde se procesan, preparan, almacenan y transportan
+        alimentos.
+      </p>
     </div>
 
     <div class="sector-bento">
@@ -25,9 +45,17 @@ const sectors = [
         <article class:list={['sector-tile', `sector-tile-${index + 1}`]} data-reveal>
           <div class="sector-tile-photo" data-reveal-media>
             {sector.image ? (
-              <Image src={sector.image} alt={sector.alt} widths={[420, 768, 1200]} sizes="(max-width: 767px) 92vw, 47vw" format="webp" />
+              <Image
+                src={sector.image}
+                alt={sector.alt}
+                widths={[420, 768, 1200]}
+                sizes="(max-width: 767px) 92vw, 47vw"
+                format="webp"
+              />
             ) : (
-              <div class="service-media-symbol" aria-hidden="true"><Store strokeWidth={1.25} /></div>
+              <div class="service-media-symbol" aria-hidden="true">
+                <Store stroke-width={1.25} />
+              </div>
             )}
           </div>
           <div class="sector-tile-copy">
@@ -37,6 +65,8 @@ const sectors = [
         </article>
       ))}
     </div>
-    <a href="/contacto/" class="button button-orange sector-cta">Hablemos de tu sector <ArrowUpRight size={21} aria-hidden="true" /></a>
+    <a href="/contacto/" class="button button-orange sector-cta">
+      Hablemos de tu sector <ArrowUpRight size={21} aria-hidden="true" />
+    </a>
   </div>
 </section>
