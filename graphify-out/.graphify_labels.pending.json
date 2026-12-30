@@ -12,5 +12,6 @@
   "10": "tsconfig.json",
   "11": "verify-preview.mjs",
   "12": "service-images.md",
-  "13": "vercel.json"
+  "13": "vercel.json",
+  "14": "scripts"
 }

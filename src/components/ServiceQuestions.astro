@@ -49,7 +49,9 @@ const questions = [
             {question}
             <span aria-hidden="true">+</span>
           </summary>
-          <p>{answer}</p>
+          <div class="question-answer">
+            <p>{answer}</p>
+          </div>
         </details>
       ))}
       <a class="question-contact" href="/contacto/">
@@ -111,8 +113,43 @@ const questions = [
     transform: rotate(45deg);
   }
 
-  .service-question-list summary:hover {
-    color: var(--orange);
+  @media (hover: hover) and (pointer: fine) {
+    .service-question-list summary:hover {
+      color: var(--orange);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .service-question-list summary {
+      transition: color 160ms ease;
+    }
+
+    .service-question-list summary span {
+      transition: transform 200ms var(--ease);
+    }
+
+    @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+      .service-question-list details::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        overflow: hidden;
+        transition:
+          grid-template-rows 240ms var(--ease),
+          opacity 180ms ease,
+          content-visibility 240ms allow-discrete;
+      }
+
+      .service-question-list details[open]::details-content {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .question-answer {
+        min-height: 0;
+        overflow: hidden;
+      }
+    }
   }
 
   .service-question-list summary:focus-visible {

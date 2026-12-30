@@ -7,18 +7,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="La página que buscas no está disponible. Consulta los servicios de INOCUAR o solicita una cotización de limpieza y desinfección."
   noindex
 >
-  <section class="not-found dark-section">
-    <div class="shell">
-      <p class="not-found-code">404</p>
-      <h1>Esta página no está disponible.</h1>
-      <p>Encuentra el servicio que necesitas o cuéntanos sobre tu instalación.</p>
-      <div class="not-found-actions">
-        <a class="button button-orange" href="/#servicios">
-          Ver servicios
+  <section class="not-found dark-section" aria-labelledby="not-found-title">
+    <div class="shell not-found-layout">
+      <div class="not-found-copy">
+        <p class="brand-label not-found-label">Error 404</p>
+        <h1 id="not-found-title">Esta página no está disponible.</h1>
+        <p class="not-found-description">
+          Es posible que el enlace haya cambiado. Puedes volver al inicio o consultar
+          nuestro catálogo de limpieza y desinfección industrial.
+        </p>
+        <div class="not-found-actions">
+          <a class="button button-orange" href="/">Volver al inicio</a>
+          <a class="button button-outline" href="/#servicios">Ver catálogo</a>
+        </div>
+        <a class="not-found-quote" href="/contacto/#canales">
+          Solicitar cotización <span aria-hidden="true">↗</span>
         </a>
-        <a class="button button-outline" href="/contacto/">
-          Solicitar cotización
-        </a>
+      </div>
+      <div class="not-found-visual" aria-hidden="true">
+        <div class="not-found-orbit"></div>
+        <span class="not-found-code">4<span>0</span>4</span>
       </div>
     </div>
   </section>
@@ -26,33 +34,183 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .not-found {
-    padding-block: clamp(4rem, 9vw, 8rem);
+    display: grid;
+    align-items: center;
+    min-block-size: calc(100svh - var(--header-offset));
+    padding-block: clamp(2.75rem, 6vw, 6rem);
   }
 
-  .not-found-code {
+  .not-found-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2.25rem, 6vw, 7rem);
+    align-items: center;
+  }
+
+  .not-found-label {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
     color: var(--orange);
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .not-found-label::before {
+    content: '';
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
   }
 
   .not-found h1 {
-    max-width: 16ch;
-    font-size: clamp(2.4rem, 6vw, 5rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    max-inline-size: 13ch;
+    font-size: clamp(2.5rem, 5vw, 5.4rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -.05em;
   }
 
-  .not-found h1 + p {
-    margin-top: 1.5rem;
-    color: #c8c8c8;
-    max-width: 48ch;
-    line-height: 1.6;
+  .not-found-description {
+    margin-block-start: 1.25rem;
+    max-inline-size: 41ch;
+    color: #d1d1d1;
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.65;
   }
 
   .not-found-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: .75rem;
+    margin-block-start: 1.75rem;
+  }
+
+  .not-found-quote {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-block-size: 44px;
+    margin-block-start: .75rem;
+    color: var(--paper);
+    font-size: .95rem;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
+  .not-found-quote span {
+    color: var(--orange);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .not-found-quote:hover {
+      color: var(--orange);
+    }
+  }
+
+  .not-found-visual {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    aspect-ratio: 6 / 5;
+    border: 1px solid var(--panel);
+    border-radius: var(--radius) clamp(2.5rem, 6vw, 6rem) var(--radius) var(--radius);
+    background:
+      linear-gradient(145deg, transparent, var(--ink)),
+      linear-gradient(#ffffff0d 1px, transparent 1px) center / 2.25rem 2.25rem,
+      linear-gradient(90deg, #ffffff0d 1px, transparent 1px) center / 2.25rem 2.25rem,
+      #191919;
+  }
+
+  .not-found-visual::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto auto;
+    inline-size: 34%;
+    block-size: 33%;
+    background: repeating-linear-gradient(135deg, #ff6a0052 0 1px, transparent 1px 9px);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .not-found-visual::after {
+    content: '';
+    position: absolute;
+    inset: auto auto clamp(1.2rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.5rem);
+    inline-size: clamp(1.5rem, 4vw, 3rem);
+    aspect-ratio: 1;
+    border-inline-start: 2px solid var(--orange);
+    border-block-end: 2px solid var(--orange);
+  }
+
+  .not-found-orbit {
+    position: absolute;
+    z-index: -1;
+    inline-size: 86%;
+    aspect-ratio: 1.9;
+    border: 1px solid #ff6a0080;
+    border-inline-color: transparent;
+    border-radius: 50%;
+    transform: rotate(-24deg);
+  }
+
+  .not-found-code {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 15rem);
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .not-found-code span {
+    color: var(--orange);
+  }
+
+  @media (max-width: 800px) {
+    .not-found-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    .not-found h1 {
+      font-size: clamp(2.3rem, 8vw, 4.5rem);
+    }
+
+    .not-found-visual {
+      aspect-ratio: 16 / 9;
+    }
+
+    .not-found-code {
+      font-size: clamp(4.75rem, 23vw, 11rem);
+    }
+  }
+
+  @media (max-width: 360px) {
+    .not-found-actions .button {
+      padding-inline: .85rem;
+      font-size: .9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .not-found-orbit {
+      animation: orbit-in 280ms var(--ease) both;
+    }
+
+    .not-found-code {
+      animation: code-in 240ms var(--ease) 40ms both;
+    }
+  }
+
+  @keyframes orbit-in {
+    from { opacity: 0; transform: rotate(-12deg) scale(.96); }
+    to { opacity: 1; transform: rotate(-24deg) scale(1); }
+  }
+
+  @keyframes code-in {
+    from { opacity: .65; transform: translateY(8%); }
+    to { opacity: 1; transform: translateY(0); }
   }
 </style>
