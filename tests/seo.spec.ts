@@ -166,7 +166,7 @@ test('all local links, images and brand assets resolve without missing resources
     }
   }
   assetPaths.add('/images/inocuar-social.jpg');
-  assetPaths.add('/images/inocuar-brand-icon.png');
+  assetPaths.add('/images/inocuar-favicon-color.png');
   assetPaths.add('/images/inocuar-logo-master.png');
   assetPaths.add('/images/inocuar-apple-touch-icon.png');
   for (const path of assetPaths) {

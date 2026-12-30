@@ -5,7 +5,7 @@ await sharp(source)
   .flatten({ background: '#0d0d0d' })
   .png()
   .toFile('public/images/inocuar-logo-master.png');
-await sharp('public/images/inocuar-brand-icon.png')
+await sharp('public/images/inocuar-favicon-color.png')
   .resize(180, 180)
   .png()
   .toFile('public/images/inocuar-apple-touch-icon.png');

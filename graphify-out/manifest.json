@@ -1,8 +1,8 @@
 {
   "astro.config.mjs": {
-    "mtime": 1798053858.3802693,
-    "seen": 1798053900.2863066,
-    "ast_hash": "6f399c010af0c3b1da24cdeaf8ffd51b",
+    "mtime": 1798658298.079559,
+    "seen": 1798658548.0828083,
+    "ast_hash": "2484e1e879b0738db6228447a47fb127",
     "semantic_hash": ""
   },
   "kode-diy-analysis/evidence.json": {
@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798485941.351715,
-    "seen": 1798486027.599215,
-    "ast_hash": "8aca438828535c010c286b5f6ce85806",
+    "mtime": 1798658298.1187518,
+    "seen": 1798658548.0828452,
+    "ast_hash": "a93bafdc48fafe91ffcd9184dac047b6",
     "semantic_hash": ""
   },
   "src/components/ContactChannels.astro": {
@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
-    "mtime": 1798485858.5019302,
-    "seen": 1798486027.5992274,
-    "ast_hash": "5421bb2425b8af6d19e9602840d667ee",
+    "mtime": 1798658298.2438293,
+    "seen": 1798658548.082884,
+    "ast_hash": "e2151ae2194533530c3386c68f40b0ac",
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
@@ -36,27 +36,27 @@
     "semantic_hash": ""
   },
   "src/layouts/BaseLayout.astro": {
-    "mtime": 1798485944.1267674,
-    "seen": 1798486027.5992482,
-    "ast_hash": "b9ac447ea6dce4c22838791eae3ac466",
+    "mtime": 1798658769.8718386,
+    "seen": 1798658779.8142548,
+    "ast_hash": "c06398de3420f2dd169444e40a76ba9e",
     "semantic_hash": ""
   },
   "src/pages/contacto.astro": {
-    "mtime": 1798485813.9374735,
-    "seen": 1798486027.5992508,
-    "ast_hash": "043e097dbb0a43406dc4d78b2cfb7691",
+    "mtime": 1798658298.3746638,
+    "seen": 1798658548.0829473,
+    "ast_hash": "f3718743290c02c4afb8af345e076bc7",
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1798485858.7820387,
-    "seen": 1798486027.5992534,
-    "ast_hash": "ec9990134864a81888124c009d5a987e",
+    "mtime": 1798658298.3876584,
+    "seen": 1798658548.0829518,
+    "ast_hash": "60551655f1b3ef304908c8caff70fcc8",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798128361.8125527,
-    "seen": 1798128377.025893,
-    "ast_hash": "71ea6ae8c54619cc504edc328b154fc1",
+    "mtime": 1798658298.0695603,
+    "seen": 1798658548.0829823,
+    "ast_hash": "efda16c0c6ec90dae699687bc9d9a7fe",
     "semantic_hash": ""
   },
   "kode-diy-analysis/informe.md": {
@@ -126,27 +126,27 @@
     "semantic_hash": ""
   },
   "src/components/InterventionProcess.astro": {
-    "mtime": 1798485901.9510088,
-    "seen": 1798486027.5992336,
-    "ast_hash": "681fbd4ab478d8ffc7b2a6fb495df56f",
+    "mtime": 1798658298.2550316,
+    "seen": 1798658548.0828965,
+    "ast_hash": "672e69f2178fd92117fcdc49baa62c89",
     "semantic_hash": ""
   },
   "src/components/SectorGrid.astro": {
-    "mtime": 1798485901.8165295,
-    "seen": 1798486027.5992362,
-    "ast_hash": "c87675c98105ae12b7374aeaf1adc7d7",
+    "mtime": 1798658298.2818325,
+    "seen": 1798658548.082906,
+    "ast_hash": "2ba7dcac72c84c4f07a57d20a7bdec96",
     "semantic_hash": ""
   },
   "src/components/ServicesGallery.astro": {
-    "mtime": 1798485858.2277935,
-    "seen": 1798486027.5992389,
-    "ast_hash": "8f5ee0bbf00071c5fe0954cb9812cf88",
+    "mtime": 1798658298.3066337,
+    "seen": 1798658548.082915,
+    "ast_hash": "391e8d99606550a54d0fa6a0933f44cd",
     "semantic_hash": ""
   },
   "src/data/services.ts": {
-    "mtime": 1798485783.5665514,
-    "seen": 1798486027.5992458,
-    "ast_hash": "316aa7cdd9e214a141c52846ed4b20bd",
+    "mtime": 1798560283.5263433,
+    "seen": 1798658548.0829291,
+    "ast_hash": "7d1bc3b3045ecc761bd56964ada94619",
     "semantic_hash": ""
   },
   "src/scripts/scenes.ts": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "src/components/FloatingWhatsApp.astro": {
-    "mtime": 1798134606.211561,
-    "seen": 1798135257.9710343,
-    "ast_hash": "edf4b52c6049c6d23735bd79c521446e",
+    "mtime": 1798658298.231753,
+    "seen": 1798658548.082879,
+    "ast_hash": "db88682c2de2757ab595c3ce204a3894",
     "semantic_hash": ""
   },
   "src/components/SocialIcon.astro": {
@@ -300,8 +300,8 @@
     "semantic_hash": ""
   },
   "public/images/inocuar-favicon.png": {
-    "mtime": 1798485694.352811,
-    "seen": 1798486027.5993032,
+    "mtime": 1798658513.4315977,
+    "seen": 1798658548.083086,
     "ast_hash": "02f4df4cff5e651d4ee1c22fe2fded9d",
     "semantic_hash": ""
   },
@@ -317,10 +317,154 @@
     "ast_hash": "8871c7f8d209512b9e2323e28bf0fdff",
     "semantic_hash": ""
   },
+  "playwright.config.ts": {
+    "mtime": 1798658298.1362913,
+    "seen": 1798658548.0828526,
+    "ast_hash": "bc5abc6a2b01af504233938f05574204",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-seo-assets.mjs": {
+    "mtime": 1798658582.19726,
+    "seen": 1798658592.4928463,
+    "ast_hash": "9efa1ec2b8e0d4d34741f56c46005662",
+    "semantic_hash": ""
+  },
+  "scripts/verify-preview.mjs": {
+    "mtime": 1798658298.216741,
+    "seen": 1798658548.0828643,
+    "ast_hash": "c93421903aa3beec7fb617a12c037a88",
+    "semantic_hash": ""
+  },
+  "src/components/SEO.astro": {
+    "mtime": 1798658298.2695055,
+    "seen": 1798658548.0829005,
+    "ast_hash": "051e6c1485448dd9d69f590bd5a34693",
+    "semantic_hash": ""
+  },
+  "src/components/ServiceQuestions.astro": {
+    "mtime": 1798658298.2938097,
+    "seen": 1798658548.0829103,
+    "ast_hash": "616ec676fab490817d85b27a1fde2309",
+    "semantic_hash": ""
+  },
+  "src/data/business.ts": {
+    "mtime": 1798658298.3272893,
+    "seen": 1798658548.0829246,
+    "ast_hash": "2445989c7d85c47dff5e5b6c1a168d76",
+    "semantic_hash": ""
+  },
+  "src/data/structured-data.ts": {
+    "mtime": 1798658298.335719,
+    "seen": 1798658548.0829337,
+    "ast_hash": "a3e50d28472cfdbebd30d266fc99c741",
+    "semantic_hash": ""
+  },
+  "src/pages/404.astro": {
+    "mtime": 1798658298.3640842,
+    "seen": 1798658548.0829422,
+    "ast_hash": "a09eec83cad9ab669c987868b8cb09a8",
+    "semantic_hash": ""
+  },
+  "src/pages/robots.txt.ts": {
+    "mtime": 1798658298.40362,
+    "seen": 1798658548.0829556,
+    "ast_hash": "5fef9c3eddae18a569f4e9dd6c104df7",
+    "semantic_hash": ""
+  },
+  "tests/seo.spec.ts": {
+    "mtime": 1798658582.724725,
+    "seen": 1798658592.4929345,
+    "ast_hash": "690075874e6ebf182021808d72ede4e4",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1798658298.421421,
+    "seen": 1798658548.0829744,
+    "ast_hash": "152b1385c0a6fbb0ee2b4b07a40ed8e8",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1798658298.4322703,
+    "seen": 1798658548.0829782,
+    "ast_hash": "e8ba73b029f3726a54ba66ebbe28112f",
+    "semantic_hash": ""
+  },
+  "docs/seo.md": {
+    "mtime": 1798658298.0896702,
+    "seen": 1798658548.0829864,
+    "ast_hash": "01318379b942092d6fb8acede954a1d0",
+    "semantic_hash": ""
+  },
+  "docs/service-images.md": {
+    "mtime": 1798560283.449587,
+    "seen": 1798658548.0829904,
+    "ast_hash": "d8e46c1c9c349b4f17fa3d28fbc81366",
+    "semantic_hash": ""
+  },
+  "public/images/inocuar-apple-touch-icon.png": {
+    "mtime": 1798658298.1507714,
+    "seen": 1798658548.083077,
+    "ast_hash": "523b4c0f1ac1a92119a9f3b55b8fc347",
+    "semantic_hash": ""
+  },
+  "public/images/inocuar-favicon-color.png": {
+    "mtime": 1798658769.5879292,
+    "seen": 1798658779.8144035,
+    "ast_hash": "88b37ffb9556439eed74ff1e45f68aa2",
+    "semantic_hash": ""
+  },
+  "public/images/inocuar-logo-master.png": {
+    "mtime": 1798658298.170309,
+    "seen": 1798658548.0830898,
+    "ast_hash": "133cf261a28d79d2fee0bd086b8c5dd2",
+    "semantic_hash": ""
+  },
+  "public/images/inocuar-social.jpg": {
+    "mtime": 1798658298.1857302,
+    "seen": 1798658548.0830986,
+    "ast_hash": "0ef2b465b06b05cd5c86ac5613daace2",
+    "semantic_hash": ""
+  },
+  "src/assets/cold-room-diffuser.webp": {
+    "mtime": 1798560283.466375,
+    "seen": 1798658548.083118,
+    "ast_hash": "9880810f772713279240d3523c6662d2",
+    "semantic_hash": ""
+  },
+  "src/assets/dry-disinfection.webp": {
+    "mtime": 1798560283.4805777,
+    "seen": 1798658548.0831277,
+    "ast_hash": "75c9d8a2a78960155195b3871c64a80c",
+    "semantic_hash": ""
+  },
+  "src/assets/environmental-fogging.webp": {
+    "mtime": 1798560283.4885902,
+    "seen": 1798658548.0831316,
+    "ast_hash": "d9fc6d377aa8174d90fabccb49aa1695",
+    "semantic_hash": ""
+  },
+  "src/assets/floor-restoration.webp": {
+    "mtime": 1798560283.4885902,
+    "seen": 1798658548.0831456,
+    "ast_hash": "5974a8bb5137bebc9dcbb5d985040027",
+    "semantic_hash": ""
+  },
+  "src/assets/industrial-fan-cleaning.webp": {
+    "mtime": 1798560283.4967122,
+    "seen": 1798658548.0831647,
+    "ast_hash": "c6cf3305f637a8c292d094cde570a2b7",
+    "semantic_hash": ""
+  },
+  "src/assets/washroom-descaling.webp": {
+    "mtime": 1798560283.5138001,
+    "seen": 1798658548.0832038,
+    "ast_hash": "51f765caa8d9171023461a9330f0f31e",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1798485941.400723,
-    "seen": 1798486027.5993495,
-    "ast_hash": "4c6ab1ad33b7d25a77c4c959d4a06cc1",
+    "mtime": 1798658633.2292788,
+    "seen": 1798658779.8145242,
+    "ast_hash": "86c3408640143e490a82cfec2f34838c",
     "semantic_hash": ""
   }
 }

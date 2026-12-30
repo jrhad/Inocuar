@@ -2,10 +2,15 @@
   "0": "index.astro",
   "1": "Kode.diy — análisis de diseño y movimiento",
   "2": "BaseLayout.astro",
-  "3": "Inocuar Web",
+  "3": "Auditoría e implementación SEO de INOCUAR",
   "4": "package.json",
   "5": "Header.astro",
   "6": "scenes.ts",
   "7": "Footer.astro",
-  "8": "contacto.astro"
+  "8": "contacto.astro",
+  "9": "motion.ts",
+  "10": "tsconfig.json",
+  "11": "verify-preview.mjs",
+  "12": "service-images.md",
+  "13": "vercel.json"
 }
